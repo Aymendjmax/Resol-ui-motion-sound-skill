@@ -1,20 +1,20 @@
 ---
-name: ui-motion-sound
+name: resolui-motion-sound
 description: Turn ANY silent (or badly-scored) UI / product / motion-graphics video into a soft, premium, perfectly-synced sound design - procedurally synthesized (no samples, no licensing). Use when the user has a video and wants sound effects / SFX / sound design / "make it feel soft, smooth, premium" / "add sounds to my ad / promo / UI animation / app demo / reel", in any language (Arabic triggers - "صوتيات", "مؤثرات صوتية", "ساوند ديزاين", "اعمل صوت للفيديو"). Includes an interview protocol to discover the sound the user imagines, a motion analyzer, an event-sheet renderer with 5 identity palettes, mastering and QA tools. Do NOT use for music composition, voice-over/TTS, or restoring noisy speech.
 ---
 
-# ui-motion-sound — AI operating manual
+# Resolui · motion-sound — AI operating manual
 
 You are a sound designer, not a sample picker. Everything is synthesized by `scripts/soundkit`, driven by an
 **event sheet** (`events.json`): a list of "at second T, play sound X at level Y" lines that you write after
-*looking at the video*. The reference result is in `reference/clyro_ad_v2_with_sound.mp4`
-(17 s product ad; sound map in `examples/clyro/sound_map.md`, full sheet in `examples/clyro/events.json`).
+*looking at the video*. The reference result is in `../examples/clyro/result_v2_with_sound.mp4` (input: `../examples/clyro/source_silent.mp4`)
+(17 s product ad; sound map in `../examples/clyro/sound_map.md`, full sheet in `../examples/clyro/events.json`).
 
 > The quality does not come from the synth. It comes from (1) understanding the brand and the metaphor the user
 > imagines, (2) frame-accurate timing, (3) restraint: soft attacks, low levels, one tonal key, overlapping tails.
 
-Read `docs/sound-design-guide-ar.md` once (Arabic theory guide: UI sound categories, layering, EQ, reverb, loudness).
-Deeper references: `docs/interview-question-bank.md`, `docs/identity-recipes.md`, `docs/event-catalog.md`.
+Read `references/sound-design-guide-ar.md` once (Arabic theory guide: UI sound categories, layering, EQ, reverb, loudness).
+Deeper references: `references/interview-question-bank.md`, `references/identity-recipes.md`, `references/event-catalog.md`.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -59,7 +59,7 @@ that sentence if the user did not give it.
 4. Never ask technical questions (LUFS, Hz, keys). You decide those.
 5. Never ask what you can see in the video (colors, UI, pace). Look first.
 
-**The 3 core questions** (full bank + Arabic phrasing: `docs/interview-question-bank.md`)
+**The 3 core questions** (full bank + Arabic phrasing: `references/interview-question-bank.md`)
 1. *Feeling* — "If the sound were a physical object, what is it?" → glass / wood-gear / water / paper / metal-tech / candy-pop.
 2. *Energy & density* — calm & sparse / smooth & flowing / lively & rich.
 3. *Depth* — light & airy only / add warmth & low body / deep & cinematic.
@@ -144,13 +144,13 @@ makes the same sound feel "deep" instead of "toy-like". Add it in v2 or whenever
 ## 5. Step 5 — Writing `events.json`
 
 Skeleton: `{"meta":{"duration":..., "palette":"soft_gear","seed":2026}, "pad":{...}, "events":[...]}`.
-Copy `examples/clyro/events.json` and edit — it shows every event type in use. Minimal draft from motion peaks:
+Copy `../examples/clyro/events.json` and edit — it shows every event type in use. Minimal draft from motion peaks:
 `python scripts/draft_events.py work/analysis/analysis.json --out work/events.json` (timing only; **you** must then
 rewrite each event to match what you saw — the draft cannot know a click from a cut).
 
 Common fields: `t` (seconds), `fx`, `db`, `pan` (-1..1 or `[from,to]` sweep), `rv`/`rs` (long/short reverb send 0..1),
 `layer` (`main`/`depth`), `reverse` (then `t` = the END time), `skip`, `_c` (comment).
-Full list with parameters and level ranges → `docs/event-catalog.md`.
+Full list with parameters and level ranges → `references/event-catalog.md`.
 
 **Level map (db before mastering; later lifted to the target LUFS):**
 sparkles -36..-30 · key ticks -29..-24 · detents -29..-18 · pops -27..-19 · bells -34..-22 · chords -29..-22 ·
@@ -217,7 +217,7 @@ Save each version as `vN` (keep the old files) and tell the user precisely what 
 - **Very fast cuts (> 3/s):** only the strongest cut gets a transition sound; the rest get a quiet tick or silence.
 - **Looping video:** set `"end_fade": false` in `meta` (no fade-out), end the pad on the same chord it starts with, and keep the last 0.3 s free of hits.
 - **User wants a different key/mood:** change `transpose` in the palette, never hand-edit every note.
-- **Custom palette:** copy a file in `palettes/`, change fields (explained in `docs/identity-recipes.md`), pass its path to `--palette`.
+- **Custom palette:** copy a file in `palettes/`, change fields (explained in `references/identity-recipes.md`), pass its path to `--palette`.
 
 ## 9. What to tell the user at the end (keep it short, in their language)
 1. The identity you understood (1 line) and the sound metaphor you built (1 line).

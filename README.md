@@ -1,55 +1,148 @@
-# ui-motion-sound · سكيل تصميم الصوتيات للفيديو
+<div align="center">
 
-**EN —** An AI skill that turns any silent UI / product / motion-graphics video into a soft, premium, frame-synced sound
-design. Sounds are *synthesized* (no samples, no licensing). The AI interviews the user for the "feeling", analyzes the
-video's motion and identity, writes an event sheet, renders, measures and delivers video + WAV.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/resolui-logo-dark.svg">
+  <img alt="Resolui" src="assets/brand/resolui-logo-light.svg" width="460">
+</picture>
 
-**AR —** سكيل ذكاء اصطناعي يحوّل أي فيديو بلا صوت (إعلان / UI / موشن) إلى صوتيات ناعمة وفخمة متزامنة مع الصورة بدقة الإطار.
-الأصوات **مولَّدة برمجياً** (لا عيّنات ولا حقوق). يسأل المستخدم أسئلة بسيطة ليفهم "الإحساس" (مثل: ترس جديد ناعم)، يحلل
-حركة الفيديو وهويته، يكتب خريطة الأحداث، يصيّر الصوت، يقيسه، ويسلّم الفيديو مع الصوت وملف WAV.
+### Soft, frame-synced sound design for any silent video — as an AI skill.
 
-> **ابدأ من هنا:** [`SKILL.md`](SKILL.md) — دليل التشغيل الكامل للـ AI (الخطوات، الاستجواب، القواعد، الأخطاء الشائعة).
+**English** · [العربية](docs/i18n/README.ar.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Português (BR)](docs/i18n/README.pt-BR.md) · [Русский](docs/i18n/README.ru.md) · [简体中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Türkçe](docs/i18n/README.tr.md) · [हिन्दी](docs/i18n/README.hi.md) · [Bahasa Indonesia](docs/i18n/README.id.md)
 
-## Layout / الهيكل
+![license](https://img.shields.io/badge/license-MIT-D26C14?labelColor=1F1B33) ![python](https://img.shields.io/badge/python-3.9%2B-D26C14?labelColor=1F1B33) ![AI skill](https://img.shields.io/badge/AI%20skill-ready-D26C14?labelColor=1F1B33) ![audio](https://img.shields.io/badge/audio-100%25%20synthesized-D26C14?labelColor=1F1B33) ![docs](https://img.shields.io/badge/docs-13%20languages-D26C14?labelColor=1F1B33)
+
+</div>
+
+---
+
+**Resolui** teaches an AI to do what a sound designer does: understand a brand from its frames, ask what the sound should *feel* like, write a frame-accurate event sheet, synthesize every sound from scratch (no samples, no licensing), measure the result and deliver the video with sound.
+
+- 🎬 **Reads the picture** — motion peaks, scenes and identity from any silent UI / product / motion video.
+- 🗣️ **Asks for a feeling, not a spec** — “like turning a new, perfect gear” is enough.
+- 🎹 **Synthesizes everything** — soft detents, glass bells, air whooshes, warm depth; one key, overlapping tails.
+- 📏 **Measures before it delivers** — LUFS, true-peak, spectrum and sync offsets, verified.
+
+## 🎧 Hear the difference
+
+<table>
+<tr>
+<td align="center" width="50%">
+<a href="examples/clyro/source_silent.mp4"><img src="assets/media/poster-before.png" alt="Before — silent source"></a><br>
+<b>Before — silent source</b><br>
+<a href="examples/clyro/source_silent.mp4">▶ Watch the silent source</a>
+</td>
+<td align="center" width="50%">
+<a href="examples/clyro/result_v2_with_sound.mp4"><img src="assets/media/poster-after.png" alt="After — Resolui v2"></a><br>
+<b>After — Resolui v2</b><br>
+<a href="examples/clyro/result_v2_with_sound.mp4">▶ Watch with sound</a>
+</td>
+</tr>
+</table>
+
+Same video stream, new audio: −16.5 LUFS, one key (D-major pentatonic), 110 sound events. Full sound map: [`sound_map.md`](examples/clyro/sound_map.md)
+
+## 🧭 How it works
+
+```mermaid
+flowchart LR
+  A[Interview] --> B[Analyze video] --> C[Event sheet] --> D[Render] --> E[Master] --> F[Verify]
+  F -- fix --> C
 ```
-SKILL.md                      ← AI operating manual (entry point)
-README.md
-requirements.txt
-docs/
-  sound-design-guide-ar.md    ← الدليل الشامل لتصميم المؤثرات الصوتية (المرجع النظري)
-  interview-question-bank.md  ← أسئلة الاستجواب + قاموس الاستعارات
-  identity-recipes.md         ← وصفات الهويات (فنتك، ألعاب، فخامة...) + بناء Palette مخصص
-  event-catalog.md            ← كل أنواع الأحداث وبارامتراتها
-palettes/                     ← soft_gear · glass_minimal · playful_pop · premium_dark · mechanical_tech
-scripts/
-  analyze_video.py            ← تحليل الفيديو (حركة، قمم، contact sheets)
-  draft_events.py             ← مسودة أحداث أولية من قمم الحركة
-  render.py                   ← events.json + palette → raw.wav
-  master_mux.py               ← ضبط الجهارة + limiter + دمج مع الفيديو
-  verify.py                   ← فحص موضوعي (LUFS، طيف، محاذاة مع الحركة)
-  soundkit/                   ← المحرك (voices.py, render.py, notes.py)
-examples/clyro/
-  events.json                 ← خريطة الأحداث الكاملة لإعلان Clyro (110 حدث)
-  sound_map.md                ← جدول مقروء: الصورة ↔ الصوت
-  original_scripts/           ← السكربتات الأصلية التي صُنع بها المرجع (v1 ثم v2 + طبقة العمق)
-reference/
-  clyro_ad_v2_with_sound.mp4  ← الفيديو المرجعي (النسخة v2 مع الصوت)
-```
 
-## Quick start
+Interview → analyze → event sheet → render → master → verify. Details: [Architecture](docs/architecture.md)
+
+## 🚀 Quick start
+
+Requires Python 3.9+ and `ffmpeg`.
+
 ```bash
-pip install -r requirements.txt            # + ffmpeg on PATH
-python scripts/analyze_video.py my.mp4 --out work/analysis       # then LOOK at work/analysis/sheet_*.png
-cp examples/clyro/events.json work/events.json                   # edit to match YOUR video
-python scripts/render.py --project work/events.json --palette soft_gear --out work/raw.wav
-python scripts/master_mux.py --raw work/raw.wav --video my.mp4 --out-wav out.wav --out-video my_with_sound.mp4
-python scripts/verify.py out.wav --analysis work/analysis/analysis.json --png qa.png
+pip install -r resolui/requirements.txt
+cd resolui
+python scripts/render.py --project ../examples/clyro/events.json --palette soft_gear --out /tmp/raw.wav
+python scripts/master_mux.py --raw /tmp/raw.wav --video ../examples/clyro/source_silent.mp4 \
+       --out-wav /tmp/final.wav --out-video /tmp/result.mp4
+python scripts/verify.py /tmp/final.wav --png /tmp/qa.png
 ```
 
-## Using it as a Claude skill
-Put this folder where your Claude environment loads skills (e.g. `.claude/skills/ui-motion-sound/` or upload as a
-custom skill). The `description` in `SKILL.md` front-matter triggers it when someone asks for sound design for a video.
+→ [Getting started](docs/getting-started.md)
 
-## Reference result
-Clyro ad, 17.5 s, −16.5 LUFS, true-peak −1.7 dBFS, one key (D major pentatonic), two layers (main + depth), pad bed.
-Watch/listen: `reference/clyro_ad_v2_with_sound.mp4`.
+## 🧩 Use it as an AI skill
+
+The `resolui/` folder is a self-contained skill. Its entry point tells the AI exactly how to interview the user, analyze any video, choose a palette and deliver: [`resolui/SKILL.md`](resolui/SKILL.md)
+
+```bash
+# Claude Code — project skill
+cp -r resolui .claude/skills/resolui-motion-sound
+# Claude Code — personal skill
+cp -r resolui ~/.claude/skills/resolui-motion-sound
+# Other agents / claude.ai: zip the `resolui/` folder (or point the agent at resolui/SKILL.md)
+```
+
+> *“Add soft, premium sound to this video — like turning a new, perfect gear.”*
+
+## 🎛️ Identity palettes
+
+| Palette | Feel |
+|---|---|
+| `soft_gear` | Soft, rounded, “a perfect new gear”: wooden detents, glass bells, warm low layer (default) |
+| `glass_minimal` | Airy, clean, Apple-like: more glass, long gentle tail |
+| `playful_pop` | Bouncy and friendly: higher, brighter, short crisp tail |
+| `premium_dark` | Low, warm, cinematic: restrained, long tail, strong depth |
+| `mechanical_tech` | Tight, tactile, dry room: dev tools, hardware, automation |
+
+## 🗂️ Repository map
+
+```text
+Resol-ui-motion-sound-skill/
+├── resolui/                  # ← the skill (install this folder)
+│   ├── SKILL.md              #   AI operating manual (entry point)
+│   ├── references/           #   interview bank · identity recipes · event catalog · theory guide
+│   ├── palettes/             #   soft_gear · glass_minimal · playful_pop · premium_dark · mechanical_tech
+│   ├── scripts/              #   analyze_video · draft_events · render · master_mux · verify · soundkit/
+│   └── requirements.txt
+├── examples/clyro/           # silent source · result v2 · events.json · sound_map · original scripts
+├── docs/                     # getting started · architecture · brand · how we built it · i18n/
+├── assets/                   # brand logos (light/dark, SVG + PNG) · media posters
+├── tests/                    # smoke tests (CI)
+├── tools/                    # brand-asset and README generators
+└── .github/                  # CI, issue and PR templates
+```
+
+## 📚 Documentation
+
+| | |
+|---|---|
+| 🤖 [AI operating manual](resolui/SKILL.md) | 🚀 [Getting started](docs/getting-started.md) |
+| 🎤 [Interview question bank](resolui/references/interview-question-bank.md) | 🏗️ [Architecture](docs/architecture.md) |
+| 🎨 [Identity recipes](resolui/references/identity-recipes.md) | 📖 [How the example was made](docs/how-we-built-it.md) |
+| 🧾 [Event catalog](resolui/references/event-catalog.md) | 🖼️ [Brand guidelines](docs/brand.md) |
+| 🎓 [Sound-design theory guide (Arabic)](resolui/references/sound-design-guide-ar.md) | |
+
+## 🛠️ How the example was made (summary)
+
+1. Started from a long sound-design guide and one metaphor: “like turning a new, perfect gear — soft and light.”
+2. Read the video frame by frame (motion peaks, zoom montages) before choosing a single sound.
+3. Rendered, measured, found the reverb louder than the dry sound, fixed it — then added a low *depth layer* after one line of feedback.
+4. Turned the one-off script into an event-sheet engine + palettes + an interview, so any video can follow the same path.
+
+**[Read the full story →](docs/how-we-built-it.md)**
+
+## 🎨 Brand
+
+Resolui's mark is *Re · Sol · Do*: two hollow notes waiting, one solid note that has settled. Logos adapt to light and dark themes. [Brand guidelines](docs/brand.md)
+
+![brand sheet](assets/brand/brand-sheet.png)
+
+## 🤝 Contributing
+
+New palettes, event recipes, translations and bug reports are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## 📄 License
+
+MIT © Resolui contributors. Logo text uses Google Sans (SIL OFL), outlined.
+
+<div align="center">
+
+<sub>Made with care for people who want video to sound as good as it looks.</sub>
+
+</div>

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Render an event sheet (project JSON) with a palette into a raw stereo WAV.
-   python scripts/render.py --project examples/clyro/events.json --palette soft_gear --out /tmp/raw.wav"""
+   python scripts/render.py --project ../examples/clyro/events.json --palette soft_gear --out /tmp/raw.wav"""
 import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from soundkit.render import load_palette, render_project, write_wav
