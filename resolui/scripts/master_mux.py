@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 """Master a raw render to a target loudness (gain + true-peak-safe limiter), then optionally mux onto the video.
-   python scripts/master_mux.py --raw /tmp/raw.wav --video in.mp4 --out-wav out.wav --out-video out.mp4 --lufs -16.5"""
-import argparse, re, subprocess, sys
+   python scripts/master_mux.py --raw /tmp/raw.wav --video in.mp4 --out-wav out.wav --out-video out.mp4 --lufs -16.5
+   python scripts/master_mux.py --raw /tmp/raw.wav --out-wav out.wav --palette premium_dark   # -17 LUFS from the palette"""
+import argparse, os, re, subprocess, sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from soundkit.render import load_palette
+
+DEFAULT_LUFS, DEFAULT_LIMIT = -16.5, 0.84
 
 
 def run(cmd):
@@ -22,17 +28,24 @@ def main():
     ap.add_argument("--raw", required=True)
     ap.add_argument("--out-wav", required=True)
     ap.add_argument("--video"); ap.add_argument("--out-video")
-    ap.add_argument("--lufs", type=float, default=-16.5)
-    ap.add_argument("--limit", type=float, default=0.84, help="linear ceiling (0.84 = -1.5 dBFS)")
+    ap.add_argument("--palette", default=None, help="palette name (palettes/<name>.json) or a path; its master.lufs and master.limit become the defaults")
+    ap.add_argument("--lufs", type=float, default=None, help="integrated target in LUFS (default: the palette's master.lufs, else -16.5)")
+    ap.add_argument("--limit", type=float, default=None, help="linear ceiling (default: the palette's master.limit, else 0.84 = -1.5 dBFS)")
     a = ap.parse_args()
+    pal = load_palette(a.palette, os.path.join(os.path.dirname(__file__), "..", "palettes")) if a.palette else None
+    master = (pal or {}).get("master", {})
+    lufs = a.lufs if a.lufs is not None else master.get("lufs", DEFAULT_LUFS)
+    limit = a.limit if a.limit is not None else master.get("limit", DEFAULT_LIMIT)
+    src = "flag" if a.lufs is not None else ("palette " + pal["name"] if pal else "default")
     I, _, _ = measure(a.raw)
-    gain = round(a.lufs - I, 2)
+    gain = round(lufs - I, 2)
     r = run(["ffmpeg", "-hide_banner", "-v", "error", "-y", "-i", a.raw, "-af",
-             f"volume={gain}dB,alimiter=limit={a.limit}:attack=4:release=80:level=disabled",
+             f"volume={gain}dB,alimiter=limit={limit}:attack=4:release=80:level=disabled",
              "-c:a", "pcm_s24le", "-ar", "48000", a.out_wav])
     if r.returncode: sys.exit(r.stderr)
     I2, LRA, TP = measure(a.out_wav)
-    print(f"raw {I:.1f} LUFS -> gain {gain:+.2f} dB -> final {I2:.1f} LUFS, LRA {LRA:.1f} LU, peak {TP:.1f} dBFS")
+    print(f"raw {I:.1f} LUFS -> gain {gain:+.2f} dB -> final {I2:.1f} LUFS, LRA {LRA:.1f} LU, peak {TP:.1f} dBFS "
+          f"(target {lufs:.1f} LUFS from {src}, limit {limit:g})")
     if a.video and a.out_video:
         r = run(["ffmpeg", "-hide_banner", "-v", "error", "-y", "-i", a.video, "-i", a.out_wav, "-map", "0:v", "-map", "1:a",
                  "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-ar", "48000", "-shortest", "-movflags", "+faststart", a.out_video])

@@ -167,13 +167,14 @@ the "old way" → Gadd9 → back to Dadd9 for the logo). `gate` points crossfade
 
 ```bash
 python scripts/render.py --project work/events.json --palette soft_gear --out work/raw.wav
-python scripts/master_mux.py --raw work/raw.wav --out-wav work/final.wav          # measure first, no video
+python scripts/master_mux.py --raw work/raw.wav --out-wav work/final.wav --palette soft_gear   # measure first, no video
 python scripts/verify.py work/final.wav --analysis work/analysis/analysis.json --png work/qa.png
 # when happy:
 python scripts/master_mux.py --raw work/raw.wav --video input.mp4 --out-wav out/final.wav --out-video out/video_with_sound.mp4
 ```
-`master_mux.py` measures integrated LUFS, applies the gain to the palette target (default **-16.5 LUFS**), a
-true-peak-safe limiter at -1.5 dBFS, writes 24-bit/48 kHz WAV, and muxes AAC 256k while **copying the video stream**.
+`master_mux.py` measures integrated LUFS, applies the gain to the palette's `master.lufs` (pass `--palette <name>`;
+without it the target is **-16.5 LUFS**), a true-peak-safe limiter at the palette's `master.limit` (-1.5 dBFS), writes
+24-bit/48 kHz WAV, and muxes AAC 256k while **copying the video stream**. `--lufs` overrides the target.
 Use `--lufs -14` only if the user wants it louder for social platforms (convention, not a rule).
 
 **QA checklist (verify.py prints flags; also LOOK at `qa.png`):**

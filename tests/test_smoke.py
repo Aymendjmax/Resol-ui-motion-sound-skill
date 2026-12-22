@@ -54,6 +54,40 @@ def test_analyze_and_master(tmp_path):
     assert "-16." in r.stdout and mux.exists() and mux.stat().st_size > 100_000
 
 
+@pytest.mark.skipif(not have_ffmpeg, reason="ffmpeg not installed")
+def test_master_honours_palette_loudness(tmp_path):
+    """A palette's master.lufs is the target; --lufs still overrides it."""
+    proj = json.load(open(EVENTS, encoding="utf-8"))
+    proj["meta"]["duration"] = 4.0
+    proj["meta"]["palette"] = "premium_dark"
+    proj["events"] = [e for e in proj["events"] if e["t"] < 4][:20]
+    sheet = tmp_path / "events.json"
+    json.dump(proj, open(sheet, "w"))
+    raw = tmp_path / "raw.wav"
+    subprocess.run([sys.executable, os.path.join(SK, "scripts", "render.py"), "--project", str(sheet),
+                    "--out", str(raw)], check=True, capture_output=True)
+
+    def master(name, *extra):
+        out = tmp_path / name
+        r = subprocess.run([sys.executable, os.path.join(SK, "scripts", "master_mux.py"), "--raw", str(raw),
+                            "--out-wav", str(out), *extra], check=True, capture_output=True, text=True)
+        return out, r.stdout
+
+    def lufs(path):
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(path), "-af", "ebur128=peak=true",
+                            "-f", "null", "-"], capture_output=True, text=True)
+        tail = r.stderr.split("Summary:")[-1]
+        return float([l for l in tail.splitlines() if l.strip().startswith("I:")][0].split()[1])
+
+    out, stdout = master("palette.wav", "--palette", "premium_dark")
+    assert "palette premium_dark" in stdout
+    assert abs(lufs(out) - (-17.0)) < 0.3, f"palette target ignored: {lufs(out)} LUFS"
+    out_default, _ = master("default.wav")
+    assert abs(lufs(out_default) - (-16.5)) < 0.3
+    out_flag, _ = master("flag.wav", "--palette", "premium_dark", "--lufs", "-14")
+    assert abs(lufs(out_flag) - (-14.0)) < 0.3, "--lufs must win over the palette"
+
+
 def test_skill_is_self_contained():
     assert "../" not in open(os.path.join(SK, "SKILL.md"), encoding="utf-8").read()
     for f in ("events.json", "sound_map.md"):
