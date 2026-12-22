@@ -1,6 +1,10 @@
 # Changelog
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions follow [SemVer](https://semver.org/).
 
+## Unreleased
+- Docs grouped by type (`start/`, `guides/`, `project/`), one folder per language under `docs/i18n/`; getting started translated into all languages.
+- Website rebuilt as pre-rendered static pages: faster first paint, scroll-adaptive background without blur filters, seamless before/after player, grouped docs sidebar, highlighted code.
+
 ## [1.0.0] — 2026-12-21
 ### Added
 - **Resolui** brand: logo (light/dark, SVG + PNG, outlined text), mark, app icon, social preview, brand sheet.

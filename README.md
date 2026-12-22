@@ -7,7 +7,7 @@
 
 ### Soft, frame-synced sound design for any silent video — as an AI skill.
 
-**English** · [العربية](docs/i18n/README.ar.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Português (BR)](docs/i18n/README.pt-BR.md) · [Русский](docs/i18n/README.ru.md) · [简体中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Türkçe](docs/i18n/README.tr.md) · [हिन्दी](docs/i18n/README.hi.md) · [Bahasa Indonesia](docs/i18n/README.id.md)
+**English** · [العربية](docs/i18n/ar/README.md) · [Español](docs/i18n/es/README.md) · [Français](docs/i18n/fr/README.md) · [Deutsch](docs/i18n/de/README.md) · [Português (BR)](docs/i18n/pt-BR/README.md) · [Русский](docs/i18n/ru/README.md) · [简体中文](docs/i18n/zh-CN/README.md) · [日本語](docs/i18n/ja/README.md) · [한국어](docs/i18n/ko/README.md) · [Türkçe](docs/i18n/tr/README.md) · [हिन्दी](docs/i18n/hi/README.md) · [Bahasa Indonesia](docs/i18n/id/README.md)
 
 ![license](https://img.shields.io/badge/license-MIT-D26C14?labelColor=1F1B33) ![python](https://img.shields.io/badge/python-3.9%2B-D26C14?labelColor=1F1B33) ![AI skill](https://img.shields.io/badge/AI%20skill-ready-D26C14?labelColor=1F1B33) ![audio](https://img.shields.io/badge/audio-100%25%20synthesized-D26C14?labelColor=1F1B33) ![docs](https://img.shields.io/badge/docs-13%20languages-D26C14?labelColor=1F1B33)
 
@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-Interview → analyze → event sheet → render → master → verify. Details: [Architecture](docs/architecture.md)
+Interview → analyze → event sheet → render → master → verify. Details: [Architecture](docs/project/architecture.md)
 
 ## 🚀 Quick start
 
@@ -66,7 +66,7 @@ python scripts/master_mux.py --raw /tmp/raw.wav --video ../examples/clyro/source
 python scripts/verify.py /tmp/final.wav --png /tmp/qa.png
 ```
 
-→ [Getting started](docs/getting-started.md)
+→ [Getting started](docs/start/getting-started.md)
 
 ## 🧩 Use it as an AI skill
 
@@ -108,7 +108,7 @@ Resol-ui-motion-sound-skill/
 │   ├── scripts/              #   analyze_video · draft_events · render · master_mux · verify · soundkit/
 │   └── requirements.txt
 ├── examples/clyro/           # silent source · result v2 · events.json · sound_map · original scripts
-├── docs/                     # getting started · architecture · brand · how we built it · i18n/
+├── docs/                     # start/ · guides/ · project/ · i18n/<lang>/
 ├── assets/                   # brand logos (light/dark, SVG + PNG) · media posters
 ├── tests/                    # smoke tests (CI)
 ├── tools/                    # brand-asset and README generators
@@ -119,10 +119,10 @@ Resol-ui-motion-sound-skill/
 
 | | |
 |---|---|
-| 🤖 [AI operating manual](resolui/SKILL.md) | 🚀 [Getting started](docs/getting-started.md) |
-| 🎤 [Interview question bank](resolui/references/interview-question-bank.md) | 🏗️ [Architecture](docs/architecture.md) |
-| 🎨 [Identity recipes](resolui/references/identity-recipes.md) | 📖 [How the example was made](docs/how-we-built-it.md) |
-| 🧾 [Event catalog](resolui/references/event-catalog.md) | 🖼️ [Brand guidelines](docs/brand.md) |
+| 🤖 [AI operating manual](resolui/SKILL.md) | 🚀 [Getting started](docs/start/getting-started.md) |
+| 🎤 [Interview question bank](resolui/references/interview-question-bank.md) | 🏗️ [Architecture](docs/project/architecture.md) |
+| 🎨 [Identity recipes](resolui/references/identity-recipes.md) | 📖 [How the example was made](docs/guides/how-we-built-it.md) |
+| 🧾 [Event catalog](resolui/references/event-catalog.md) | 🖼️ [Brand guidelines](docs/project/brand.md) |
 | 🎓 [Sound-design theory guide (Arabic)](resolui/references/sound-design-guide-ar.md) | |
 
 ## 🛠️ How the example was made (summary)
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. Rendered, measured, found the reverb louder than the dry sound, fixed it — then added a low *depth layer* after one line of feedback.
 4. Turned the one-off script into an event-sheet engine + palettes + an interview, so any video can follow the same path.
 
-**[Read the full story →](docs/how-we-built-it.md)**
+**[Read the full story →](docs/guides/how-we-built-it.md)**
 
 ## 🎨 Brand
 
-Resolui's mark is *Re · Sol · Do*: two hollow notes waiting, one solid note that has settled. Logos adapt to light and dark themes. [Brand guidelines](docs/brand.md)
+Resolui's mark is *Re · Sol · Do*: two hollow notes waiting, one solid note that has settled. Logos adapt to light and dark themes. [Brand guidelines](docs/project/brand.md)
 
 ![brand sheet](assets/brand/brand-sheet.png)
 

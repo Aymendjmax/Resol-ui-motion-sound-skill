@@ -16,14 +16,19 @@ def lang_bar(cur, P):
         if code == cur:
             out.append(f"**{name}**")
         else:
-            link = (P + "README.md") if code == "en" and P == "" else ("../../README.md" if code == "en" else (f"docs/i18n/README.{code}.md" if P == "" else f"README.{code}.md"))
-            out.append(f"[{name}]({link})")
+            out.append(f"[{name}]({P}README.md)" if code == "en" else f"[{name}]({P}docs/i18n/{code}/README.md)")
     return " · ".join(out)
 
 
+def doc(code, P, rel):
+    """Link to the translated page when it exists, else the English one."""
+    tr = f"docs/i18n/{code}/{rel}"
+    return P + (tr if os.path.exists(os.path.join(ROOT, tr)) else f"docs/{rel}")
+
+
 def build(code, rtl):
-    s = S[code]; P = "" if code == "en" else "../../"
-    built = (P + "docs/how-we-built-it.md") if code == "en" else ("how-we-built-it.ar.md" if code == "ar" else "../how-we-built-it.md")
+    s = S[code]; P = "" if code == "en" else "../../../"
+    built = doc(code, P, "guides/how-we-built-it.md")
     badges = " ".join(f"![{t}]({BADGE.format(u)})" for t, u in [
         ("license", "license-MIT"), ("python", "python-3.9%2B"), ("AI skill", "AI%20skill-ready"),
         ("audio", "audio-100%25%20synthesized"), ("docs", f"docs-{len(LANGS)}%20languages")])
@@ -81,7 +86,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-{s["how_txt"]} [{s["d_arch"]}]({P}docs/architecture.md)
+{s["how_txt"]} [{s["d_arch"]}]({doc(code, P, "project/architecture.md")})
 
 ## 🚀 {s["h_quick"]}
 
@@ -96,7 +101,7 @@ python scripts/master_mux.py --raw /tmp/raw.wav --video ../examples/clyro/source
 python scripts/verify.py /tmp/final.wav --png /tmp/qa.png
 ```
 
-→ [{s["d_start"]}]({P}docs/getting-started.md)
+→ [{s["d_start"]}]({doc(code, P, "start/getting-started.md")})
 
 ## 🧩 {s["h_skill"]}
 
@@ -138,7 +143,7 @@ Resol-ui-motion-sound-skill/
 │   ├── scripts/              #   analyze_video · draft_events · render · master_mux · verify · soundkit/
 │   └── requirements.txt
 ├── examples/clyro/           # silent source · result v2 · events.json · sound_map · original scripts
-├── docs/                     # getting started · architecture · brand · how we built it · i18n/
+├── docs/                     # start/ · guides/ · project/ · i18n/<lang>/
 ├── assets/                   # brand logos (light/dark, SVG + PNG) · media posters
 ├── tests/                    # smoke tests (CI)
 ├── tools/                    # brand-asset and README generators
@@ -149,10 +154,10 @@ Resol-ui-motion-sound-skill/
 
 | | |
 |---|---|
-| 🤖 [{s["d_ai"]}]({P}resolui/SKILL.md) | 🚀 [{s["d_start"]}]({P}docs/getting-started.md) |
-| 🎤 [{s["d_int"]}]({P}resolui/references/interview-question-bank.md) | 🏗️ [{s["d_arch"]}]({P}docs/architecture.md) |
+| 🤖 [{s["d_ai"]}]({P}resolui/SKILL.md) | 🚀 [{s["d_start"]}]({doc(code, P, "start/getting-started.md")}) |
+| 🎤 [{s["d_int"]}]({P}resolui/references/interview-question-bank.md) | 🏗️ [{s["d_arch"]}]({doc(code, P, "project/architecture.md")}) |
 | 🎨 [{s["d_rec"]}]({P}resolui/references/identity-recipes.md) | 📖 [{s["d_built"]}]({built}) |
-| 🧾 [{s["d_cat"]}]({P}resolui/references/event-catalog.md) | 🖼️ [{s["d_brand"]}]({P}docs/brand.md) |
+| 🧾 [{s["d_cat"]}]({P}resolui/references/event-catalog.md) | 🖼️ [{s["d_brand"]}]({doc(code, P, "project/brand.md")}) |
 | 🎓 [{s["d_theory"]}]({P}resolui/references/sound-design-guide-ar.md) | |
 
 ## 🛠️ {s["h_made"]}
@@ -166,7 +171,7 @@ Resol-ui-motion-sound-skill/
 
 ## 🎨 {s["h_brand"]}
 
-{s["brand_txt"]} [{s["brand_link"]}]({P}docs/brand.md)
+{s["brand_txt"]} [{s["brand_link"]}]({doc(code, P, "project/brand.md")})
 
 ![brand sheet]({P}assets/brand/brand-sheet.png)
 
@@ -192,7 +197,8 @@ Resol-ui-motion-sound-skill/
 def main():
     os.makedirs(os.path.join(ROOT, "docs", "i18n"), exist_ok=True)
     for code, name, rtl in LANGS:
-        path = os.path.join(ROOT, "README.md") if code == "en" else os.path.join(ROOT, "docs", "i18n", f"README.{code}.md")
+        path = os.path.join(ROOT, "README.md") if code == "en" else os.path.join(ROOT, "docs", "i18n", code, "README.md")
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         open(path, "w", encoding="utf-8").write(build(code, rtl))
     print("wrote", len(LANGS), "READMEs")
 
