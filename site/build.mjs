@@ -7,7 +7,9 @@ import UI from './i18n.mjs';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, '..'), OUT = path.join(HERE, 'dist'), NM = path.join(HERE, 'node_modules');
 const { langs, strings, stars } = JSON.parse(fs.readFileSync(0, 'utf8'));
-const REPO = 'https://github.com/Aymendjmax/Resol-ui-motion-sound-skill', SITE = 'https://resolui.of.to';
+const REPO = 'https://github.com/Aymendjmax/Resol-ui-motion-sound-skill', SITE = 'https://www.resolui.of.to';
+// Rendered hourly by github.com/Aymendjmax/resolui-social-cover, so star changes never rebuild the site.
+const COVER = 'https://raw.githubusercontent.com/Aymendjmax/resolui-social-cover/main/cover.png';
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8'), exists = p => fs.existsSync(path.join(ROOT, p));
 const write = (p, s) => { fs.mkdirSync(path.dirname(path.join(OUT, p)), { recursive: true }); fs.writeFileSync(path.join(OUT, p), s); };
 const copy = (from, to) => { fs.mkdirSync(path.dirname(path.join(OUT, to)), { recursive: true }); fs.copyFileSync(from, path.join(OUT, to)); };
@@ -74,11 +76,12 @@ function shell({ l, rel, route, heading, main, mermaid }) {
   const u = UI[l], dir = l === 'ar' ? 'rtl' : 'ltr';
   const menu = langs.map(([c, n]) => `<a href="${rel}${prefix(c)}${route}" data-lang="${c}" lang="${c}"${c === l ? ' class="on"' : ''}>${n}</a>`).join('');
   const home = `${rel}${prefix(l)}`;
-  const redirect = l === 'ar' && !route ? `var h=location.hash;if(h.indexOf('#docs-')==0)location.replace('docs/'+h.slice(6)+'/');else{var s=localStorage.getItem('l');if(s&&s!='ar'&&${JSON.stringify(langs.map(x => x[0]))}.indexOf(s)>-1)location.replace(s+'/'+h)}` : '';
+  const redirect = l === 'ar' && !route && rel === '' ? `var h=location.hash;if(h.indexOf('#docs-')==0)location.replace('docs/'+h.slice(6)+'/');else{var s=localStorage.getItem('l');if(s&&s!='ar'&&${JSON.stringify(langs.map(x => x[0]))}.indexOf(s)>-1)location.replace(s+'/'+h)}` : '';
   return `<!doctype html><html lang="${l}" dir="${dir}" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(heading)} | Resolui</title><meta name="description" content="${esc(u.sub)}">
-<meta property="og:type" content="website"><meta property="og:url" content="${SITE}/${prefix(l)}${route}"><meta property="og:title" content="Resolui | ${esc(u.title)}"><meta property="og:description" content="${esc(u.sub)}"><meta property="og:image" content="${SITE}/og.png?v=${stars || 0}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="${SITE}/${prefix(l)}${route}">
+<meta property="og:type" content="website"><meta property="og:url" content="${SITE}/${prefix(l)}${route}"><meta property="og:title" content="Resolui | ${esc(u.title)}"><meta property="og:description" content="${esc(u.sub)}"><meta property="og:image" content="${COVER}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('t');if(t)document.documentElement.dataset.theme=t;${redirect}}catch(e){}</script>
 <link rel="icon" href="${rel}assets/icon.svg"><link rel="preload" href="${rel}assets/fonts/${l === 'ar' ? 'ibm-plex-sans-arabic-arabic' : 'sora-latin'}-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${rel}assets/app.css"><script src="${rel}assets/app.js" defer></script></head>
 <body>
@@ -146,6 +149,18 @@ copy(path.join(ROOT, 'assets/media/poster-video.jpg'), 'assets/poster.jpg');
 copy(path.join(ROOT, 'assets/brand/resolui-icon-dark.svg'), 'assets/icon.svg');
 for (const k of ['dark', 'light']) copy(path.join(ROOT, `assets/brand/resolui-logo-${k}.svg`), `assets/logo-${k}.svg`);
 write('.nojekyll', '');
-// Vercel serves this output from the gh-pages branch; page links are relative, so folders need their trailing slash.
-write('vercel.json', JSON.stringify({ trailingSlash: true }) + '\n');
+/* ---------- Cloudflare Pages ---------- */
+// Without a 404.html, Pages serves the home page for every unknown URL.
+const nf = `<section class="hero"><h1>404</h1><div class="row"><a class="btn pri" href="/">Resolui</a></div></section>`;
+write('404.html', shell({ l: 'ar', rel: '/', route: '', heading: '404', main: nf }).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">'));
+write('_headers', `/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+`);
+write('_redirects', `/og.png ${COVER} 302\n`);   // links shared before the cover moved
+const urls = langs.flatMap(([l]) => ['', ...PAGES.map(([s]) => `docs/${s}/`)].map(r => `${SITE}/${prefix(l)}${r}`));
+write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(u => `<url><loc>${u}</loc></url>`).join('')}</urlset>\n`);
+write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 console.log('built', langs.length * (PAGES.length + 1), 'pages');

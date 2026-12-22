@@ -3,10 +3,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  watch:
-    types: [started]  # a new star: rebuild the card right away
-  schedule:
-    - cron: '17 * * * *'  # hourly: refresh the star count
 concurrency:
   group: website
   cancel-in-progress: true
@@ -21,7 +17,6 @@ jobs:
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
-      - run: pip install playwright==1.55.0 && python -m playwright install --with-deps chromium
       - run: python site/build.py
         env:
           GITHUB_TOKEN: ${{ github.token }}
@@ -29,11 +24,11 @@ jobs:
         run: |
           cd site/dist
           git init -q -b gh-pages
-          # Always the repository owner: on a star, the "actor" is whoever starred.
+          # Commit as the repository owner.
           git config user.name "$GITHUB_REPOSITORY_OWNER"
           git config user.email "$GITHUB_REPOSITORY_OWNER_ID+$GITHUB_REPOSITORY_OWNER@users.noreply.github.com"
           git add -A && git commit -qm "Deploy website"
-          # Every push is a Vercel deployment, so skip it when nothing changed.
+          # Every push is a Cloudflare Pages build, so skip it when nothing changed.
           if git fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY" gh-pages && git diff --quiet FETCH_HEAD HEAD; then
             echo "No changes to publish"; exit 0
           fi

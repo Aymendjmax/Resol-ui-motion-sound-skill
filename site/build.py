@@ -1,6 +1,5 @@
-"""Build the website into site/dist: fetch stars, render the link-preview card, then run build.mjs."""
+"""Build the website into site/dist: fetch stars, then run build.mjs."""
 import json, os, subprocess, sys, urllib.request
-import card
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 os.chdir(HERE)
@@ -17,4 +16,3 @@ except Exception as e:
     print(e)
 subprocess.run(['node', 'build.mjs'], check=True, text=True,
                input=json.dumps({'langs': LANGS, 'strings': S, 'stars': stars}))
-card.render(os.path.join(HERE, 'dist', 'og.png'), stars)

@@ -45,7 +45,7 @@ def build(code, rtl):
 
 {badges}
 
-**[resolui.of.to](https://resolui.of.to/)**
+**[resolui.of.to](https://www.resolui.of.to/)**
 
 </div>
 
