@@ -3,8 +3,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  watch:
+    types: [started]  # a new star: rebuild the card right away
   schedule:
     - cron: '17 * * * *'  # hourly: refresh the star count
+concurrency:
+  group: website
+  cancel-in-progress: true
 permissions:
   contents: write
 jobs:
