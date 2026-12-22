@@ -49,5 +49,5 @@ data['I'].update({'f%d'%i:ic(n) for i,n in enumerate(['clapperboard','message-ci
 H=open(os.path.join(HERE,'template.html'),encoding='utf8').read()
 H=H.replace('@MARKED@','<script>'+open('node_modules/marked/marked.min.js').read()+'</script>')
 for k,v in {'ICON':uri('assets/brand/resolui-icon-dark.svg','image/svg+xml'),'REPO':repo,'GH':br('github'),'STAR':ic('star').replace('class="i"','class="i star"'),'N':str(stars) if stars else '1','SUN':ic('sun'),'MOON':ic('moon'),'LD':logo['dark'],'LL':logo['light'],'DL':ic('download'),'PLAY':ic('play'),'DATA':json.dumps(data,ensure_ascii=False).replace('</','<\\/')}.items(): H=H.replace('@'+k+'@',v)
-os.makedirs('dist',exist_ok=True);open('dist/.nojekyll','w');open('dist/index.html','w',encoding='utf8').write(H)
+os.makedirs('dist',exist_ok=True);open('dist/.nojekyll','w');open('dist/CNAME','w').write('resol-ui.3ii.us.ci\n');open('dist/index.html','w',encoding='utf8').write(H)
 print(len(H)//1024,'KB stars',stars)
