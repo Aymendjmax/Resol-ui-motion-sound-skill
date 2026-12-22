@@ -45,7 +45,7 @@ def build(code, rtl):
 
 {badges}
 
-**[aymendjmax.github.io/Resol-ui-motion-sound-skill](https://aymendjmax.github.io/Resol-ui-motion-sound-skill/)**
+**[resolui.of.to](https://resolui.of.to/)**
 
 </div>
 

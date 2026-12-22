@@ -7,7 +7,7 @@ import UI from './i18n.mjs';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, '..'), OUT = path.join(HERE, 'dist'), NM = path.join(HERE, 'node_modules');
 const { langs, strings, stars } = JSON.parse(fs.readFileSync(0, 'utf8'));
-const REPO = 'https://github.com/Aymendjmax/Resol-ui-motion-sound-skill', SITE = 'https://resol-ui.3ii.us.ci';
+const REPO = 'https://github.com/Aymendjmax/Resol-ui-motion-sound-skill', SITE = 'https://resolui.of.to';
 const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8'), exists = p => fs.existsSync(path.join(ROOT, p));
 const write = (p, s) => { fs.mkdirSync(path.dirname(path.join(OUT, p)), { recursive: true }); fs.writeFileSync(path.join(OUT, p), s); };
 const copy = (from, to) => { fs.mkdirSync(path.dirname(path.join(OUT, to)), { recursive: true }); fs.copyFileSync(from, path.join(OUT, to)); };
@@ -145,5 +145,7 @@ copy(path.join(ROOT, 'examples/clyro/result_v2_with_sound.mp4'), 'assets/demo.mp
 copy(path.join(ROOT, 'assets/media/poster-video.jpg'), 'assets/poster.jpg');
 copy(path.join(ROOT, 'assets/brand/resolui-icon-dark.svg'), 'assets/icon.svg');
 for (const k of ['dark', 'light']) copy(path.join(ROOT, `assets/brand/resolui-logo-${k}.svg`), `assets/logo-${k}.svg`);
-write('.nojekyll', ''); write('CNAME', 'resol-ui.3ii.us.ci\n');
+write('.nojekyll', '');
+// Vercel serves this output from the gh-pages branch; page links are relative, so folders need their trailing slash.
+write('vercel.json', JSON.stringify({ trailingSlash: true }) + '\n');
 console.log('built', langs.length * (PAGES.length + 1), 'pages');

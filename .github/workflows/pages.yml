@@ -29,7 +29,12 @@ jobs:
         run: |
           cd site/dist
           git init -q -b gh-pages
-          git config user.name "$GITHUB_ACTOR"
-          git config user.email "$GITHUB_ACTOR_ID+$GITHUB_ACTOR@users.noreply.github.com"
+          # Always the repository owner: on a star, the "actor" is whoever starred.
+          git config user.name "$GITHUB_REPOSITORY_OWNER"
+          git config user.email "$GITHUB_REPOSITORY_OWNER_ID+$GITHUB_REPOSITORY_OWNER@users.noreply.github.com"
           git add -A && git commit -qm "Deploy website"
+          # Every push is a Vercel deployment, so skip it when nothing changed.
+          if git fetch -q --depth=1 "https://github.com/$GITHUB_REPOSITORY" gh-pages && git diff --quiet FETCH_HEAD HEAD; then
+            echo "No changes to publish"; exit 0
+          fi
           git push -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" gh-pages
