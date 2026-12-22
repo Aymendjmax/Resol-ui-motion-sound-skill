@@ -103,7 +103,7 @@ cp -r resolui ~/.cursor/skills/resolui-motion-sound
 Resol-ui-motion-sound-skill/
 ├── resolui/                  # ← the skill (install this folder)
 │   ├── SKILL.md              #   AI operating manual (entry point)
-│   ├── references/           #   interview bank · identity recipes · event catalog · theory guide
+│   ├── references/           #   interview bank · identity recipes · event catalog · craft · sources
 │   ├── palettes/             #   soft_gear · glass_minimal · playful_pop · premium_dark · mechanical_tech
 │   ├── scripts/              #   analyze_video · draft_events · render · master_mux · verify · soundkit/
 │   └── requirements.txt
@@ -123,7 +123,7 @@ Resol-ui-motion-sound-skill/
 | 🎤 [Interview question bank](resolui/references/interview-question-bank.md) | 🏗️ [Architecture](docs/project/architecture.md) |
 | 🎨 [Identity recipes](resolui/references/identity-recipes.md) | 📖 [How the example was made](docs/guides/how-we-built-it.md) |
 | 🧾 [Event catalog](resolui/references/event-catalog.md) | 🖼️ [Brand guidelines](docs/project/brand.md) |
-| 🎓 [Sound-design theory guide (Arabic)](resolui/references/sound-design-guide-ar.md) | |
+| 🎓 [Sound-design theory guide (Arabic)](docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ How the example was made (summary)
 

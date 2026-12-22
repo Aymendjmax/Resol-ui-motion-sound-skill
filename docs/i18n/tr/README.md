@@ -103,7 +103,7 @@ cp -r resolui ~/.cursor/skills/resolui-motion-sound
 Resol-ui-motion-sound-skill/
 ├── resolui/                  # ← the skill (install this folder)
 │   ├── SKILL.md              #   AI operating manual (entry point)
-│   ├── references/           #   interview bank · identity recipes · event catalog · theory guide
+│   ├── references/           #   interview bank · identity recipes · event catalog · craft · sources
 │   ├── palettes/             #   soft_gear · glass_minimal · playful_pop · premium_dark · mechanical_tech
 │   ├── scripts/              #   analyze_video · draft_events · render · master_mux · verify · soundkit/
 │   └── requirements.txt
@@ -123,7 +123,7 @@ Resol-ui-motion-sound-skill/
 | 🎤 [Görüşme soru bankası](../../../resolui/references/interview-question-bank.md) | 🏗️ [Mimari](../../../docs/project/architecture.md) |
 | 🎨 [Kimlik tarifleri](../../../resolui/references/identity-recipes.md) | 📖 [Örnek nasıl yapıldı](../../../docs/guides/how-we-built-it.md) |
 | 🧾 [Olay kataloğu](../../../resolui/references/event-catalog.md) | 🖼️ [Marka rehberi](../../../docs/project/brand.md) |
-| 🎓 [Ses tasarımı teori rehberi (Arapça)](../../../resolui/references/sound-design-guide-ar.md) | |
+| 🎓 [Ses tasarımı teori rehberi (Arapça)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ Örnek nasıl yapıldı (özet)
 

@@ -103,7 +103,7 @@ cp -r resolui ~/.cursor/skills/resolui-motion-sound
 Resol-ui-motion-sound-skill/
 ├── resolui/                  # ← the skill (install this folder)
 │   ├── SKILL.md              #   AI operating manual (entry point)
-│   ├── references/           #   interview bank · identity recipes · event catalog · theory guide
+│   ├── references/           #   interview bank · identity recipes · event catalog · craft · sources
 │   ├── palettes/             #   soft_gear · glass_minimal · playful_pop · premium_dark · mechanical_tech
 │   ├── scripts/              #   analyze_video · draft_events · render · master_mux · verify · soundkit/
 │   └── requirements.txt
@@ -123,7 +123,7 @@ Resol-ui-motion-sound-skill/
 | 🎤 [इंटरव्यू प्रश्न बैंक](../../../resolui/references/interview-question-bank.md) | 🏗️ [आर्किटेक्चर](../../../docs/project/architecture.md) |
 | 🎨 [आइडेंटिटी रेसिपी](../../../resolui/references/identity-recipes.md) | 📖 [उदाहरण कैसे बना](../../../docs/guides/how-we-built-it.md) |
 | 🧾 [इवेंट कैटलॉग](../../../resolui/references/event-catalog.md) | 🖼️ [ब्रांड दिशानिर्देश](../../../docs/project/brand.md) |
-| 🎓 [साउंड डिज़ाइन सिद्धांत गाइड (अरबी)](../../../resolui/references/sound-design-guide-ar.md) | |
+| 🎓 [साउंड डिज़ाइन सिद्धांत गाइड (अरबी)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ उदाहरण कैसे बना (सारांश)
 

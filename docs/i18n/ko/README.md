@@ -103,7 +103,7 @@ cp -r resolui ~/.cursor/skills/resolui-motion-sound
 Resol-ui-motion-sound-skill/
 ├── resolui/                  # ← the skill (install this folder)
 │   ├── SKILL.md              #   AI operating manual (entry point)
-│   ├── references/           #   interview bank · identity recipes · event catalog · theory guide
+│   ├── references/           #   interview bank · identity recipes · event catalog · craft · sources
 │   ├── palettes/             #   soft_gear · glass_minimal · playful_pop · premium_dark · mechanical_tech
 │   ├── scripts/              #   analyze_video · draft_events · render · master_mux · verify · soundkit/
 │   └── requirements.txt
@@ -123,7 +123,7 @@ Resol-ui-motion-sound-skill/
 | 🎤 [인터뷰 질문 은행](../../../resolui/references/interview-question-bank.md) | 🏗️ [아키텍처](../../../docs/project/architecture.md) |
 | 🎨 [아이덴티티 레시피](../../../resolui/references/identity-recipes.md) | 📖 [예제는 이렇게 만들어졌습니다](../../../docs/guides/how-we-built-it.md) |
 | 🧾 [이벤트 카탈로그](../../../resolui/references/event-catalog.md) | 🖼️ [브랜드 가이드라인](../../../docs/project/brand.md) |
-| 🎓 [사운드 디자인 이론 가이드(아랍어)](../../../resolui/references/sound-design-guide-ar.md) | |
+| 🎓 [사운드 디자인 이론 가이드(아랍어)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ 예제는 이렇게 만들어졌습니다 (요약)
 

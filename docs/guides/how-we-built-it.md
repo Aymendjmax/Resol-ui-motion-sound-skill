@@ -27,7 +27,7 @@
 ## The journey in seven steps
 
 ### 1 · Start from theory, not presets
-The session began with a long sound-design guide ([`resolui/references/sound-design-guide-ar.md`](../../resolui/references/sound-design-guide-ar.md))
+The session began with a long sound-design guide ([`sound-design-guide-ar.md`](sound-design-guide-ar.md))
 and one instruction: *understand the idea, then research more around what this guide teaches.* Extra research added
 three things that shaped everything later: the **"design the sound from the motion"** principles from Apple's *Designing Sound*
 talk (sparse, soft, tied to the interaction), **frame-based audio timing** as done in Remotion, and **loudness practice** for

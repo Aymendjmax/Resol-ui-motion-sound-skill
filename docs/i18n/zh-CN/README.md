@@ -103,7 +103,7 @@ cp -r resolui ~/.cursor/skills/resolui-motion-sound
 Resol-ui-motion-sound-skill/
 ├── resolui/                  # ← the skill (install this folder)
 │   ├── SKILL.md              #   AI operating manual (entry point)
-│   ├── references/           #   interview bank · identity recipes · event catalog · theory guide
+│   ├── references/           #   interview bank · identity recipes · event catalog · craft · sources
 │   ├── palettes/             #   soft_gear · glass_minimal · playful_pop · premium_dark · mechanical_tech
 │   ├── scripts/              #   analyze_video · draft_events · render · master_mux · verify · soundkit/
 │   └── requirements.txt
@@ -123,7 +123,7 @@ Resol-ui-motion-sound-skill/
 | 🎤 [访谈问题库](../../../resolui/references/interview-question-bank.md) | 🏗️ [架构](../../../docs/project/architecture.md) |
 | 🎨 [品牌声音配方](../../../resolui/references/identity-recipes.md) | 📖 [示例是如何做成的](../../../docs/guides/how-we-built-it.md) |
 | 🧾 [事件目录](../../../resolui/references/event-catalog.md) | 🖼️ [品牌指南](../../../docs/project/brand.md) |
-| 🎓 [声音设计理论指南（阿拉伯语）](../../../resolui/references/sound-design-guide-ar.md) | |
+| 🎓 [声音设计理论指南（阿拉伯语）](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ 示例是如何做成的（摘要）
 

@@ -31,8 +31,8 @@ md.renderer.rules.table_close = () => '</table></div>';
 /* ---------- documents ---------- */
 const GROUPS = [
   ['gStart', [['overview', 'README.md'], ['start', 'docs/start/getting-started.md']]],
-  ['gSkill', [['skill', 'resolui/SKILL.md'], ['events', 'resolui/references/event-catalog.md'], ['identity', 'resolui/references/identity-recipes.md'], ['interview', 'resolui/references/interview-question-bank.md']]],
-  ['gGuides', [['guide', 'resolui/references/sound-design-guide-ar.md'], ['story', 'docs/guides/how-we-built-it.md'], ['soundmap', 'examples/clyro/sound_map.md']]],
+  ['gSkill', [['skill', 'resolui/SKILL.md'], ['events', 'resolui/references/event-catalog.md'], ['identity', 'resolui/references/identity-recipes.md'], ['interview', 'resolui/references/interview-question-bank.md'], ['craft', 'resolui/references/craft.md'], ['sources', 'resolui/references/sources.md']]],
+  ['gGuides', [['guide', 'docs/guides/sound-design-guide-ar.md'], ['story', 'docs/guides/how-we-built-it.md'], ['soundmap', 'examples/clyro/sound_map.md']]],
   ['gProject', [['arch', 'docs/project/architecture.md'], ['brand', 'docs/project/brand.md'], ['contrib', 'CONTRIBUTING.md'], ['changes', 'CHANGELOG.md']]],
 ];
 const PAGES = GROUPS.flatMap(g => g[1]);
@@ -45,7 +45,7 @@ const source = (slug, file, l) => {
 };
 const title = (slug, l) => {
   const s = strings[l], u = UI[l];
-  return { overview: u.overview, start: s.d_start, skill: s.d_ai, events: s.d_cat, identity: s.d_rec, interview: s.d_int, guide: s.d_theory, story: s.d_built, soundmap: u.soundmap, arch: s.d_arch, brand: s.d_brand, contrib: u.contrib, changes: u.changes }[slug];
+  return { overview: u.overview, start: s.d_start, skill: s.d_ai, events: s.d_cat, identity: s.d_rec, interview: s.d_int, guide: s.d_theory, story: s.d_built, soundmap: u.soundmap, arch: s.d_arch, brand: s.d_brand, contrib: u.contrib, changes: u.changes, craft: u.craft, sources: u.sources }[slug];
 };
 const EMOJI = /[\u{1F000}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]\s?/gu;
 const linkMap = new Map();

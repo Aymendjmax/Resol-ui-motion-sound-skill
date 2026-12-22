@@ -13,8 +13,8 @@ You are a sound designer, not a sample picker. Everything is synthesized by `scr
 > The quality does not come from the synth. It comes from (1) understanding the brand and the metaphor the user
 > imagines, (2) frame-accurate timing, (3) restraint: soft attacks, low levels, one tonal key, overlapping tails.
 
-Read `references/sound-design-guide-ar.md` once (Arabic theory guide: UI sound categories, layering, EQ, reverb, loudness).
-Deeper references: `references/interview-question-bank.md`, `references/identity-recipes.md`, `references/event-catalog.md`.
+Read `references/craft.md` before the interview and again before delivery (understanding the client, finishing the sound).
+Deeper references: `references/sources.md`, `references/interview-question-bank.md`, `references/identity-recipes.md`, `references/event-catalog.md`.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -58,6 +58,8 @@ that sentence if the user did not give it.
 3. Always include a free-text escape ("or describe it in your own words / a sound you love").
 4. Never ask technical questions (LUFS, Hz, keys). You decide those.
 5. Never ask what you can see in the video (colors, UI, pace). Look first.
+
+Before asking, work out what `references/craft.md` section 1 lists (essence, emotion, aesthetic, role, destination).
 
 **The 3 core questions** (full bank + Arabic phrasing: `references/interview-question-bank.md`)
 1. *Feeling* — "If the sound were a physical object, what is it?" → glass / wood-gear / water / paper / metal-tech / candy-pop.
@@ -181,6 +183,8 @@ Use `--lufs -14` only if the user wants it louder for social platforms (conventi
 - big hits ≤ ~10 dB above the average tick level (no single moment "jumping out").
 - audio-vs-motion offsets mostly within ±50 ms. Intentional exceptions: "lock" sounds placed after typing.
 - last 0.9 s fades to silence smoothly (done automatically).
+Then run the self-review in `references/craft.md` section 3.
+
 Fix by editing the sheet (levels, timings) or the palette, re-render, re-verify. A full render takes ~3 s, so iterate freely.
 
 **Lessons learned (do not repeat these mistakes):**

@@ -2,6 +2,7 @@
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/), versions follow [SemVer](https://semver.org/).
 
 ## Unreleased
+- Skill: new `references/craft.md` (client understanding, finishing) and `references/sources.md`; the Arabic theory guide moved to `docs/guides/`.
 - Docs grouped by type (`start/`, `guides/`, `project/`), one folder per language under `docs/i18n/`; getting started translated into all languages.
 - Website rebuilt as pre-rendered static pages: faster first paint, scroll-adaptive background without blur filters, seamless before/after player, grouped docs sidebar, highlighted code.
 

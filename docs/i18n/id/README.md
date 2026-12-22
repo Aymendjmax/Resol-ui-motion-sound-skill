@@ -103,7 +103,7 @@ cp -r resolui ~/.cursor/skills/resolui-motion-sound
 Resol-ui-motion-sound-skill/
 ├── resolui/                  # ← the skill (install this folder)
 │   ├── SKILL.md              #   AI operating manual (entry point)
-│   ├── references/           #   interview bank · identity recipes · event catalog · theory guide
+│   ├── references/           #   interview bank · identity recipes · event catalog · craft · sources
 │   ├── palettes/             #   soft_gear · glass_minimal · playful_pop · premium_dark · mechanical_tech
 │   ├── scripts/              #   analyze_video · draft_events · render · master_mux · verify · soundkit/
 │   └── requirements.txt
@@ -123,7 +123,7 @@ Resol-ui-motion-sound-skill/
 | 🎤 [Bank pertanyaan wawancara](../../../resolui/references/interview-question-bank.md) | 🏗️ [Arsitektur](../../../docs/project/architecture.md) |
 | 🎨 [Resep identitas](../../../resolui/references/identity-recipes.md) | 📖 [Bagaimana contoh ini dibuat](../../../docs/guides/how-we-built-it.md) |
 | 🧾 [Katalog peristiwa](../../../resolui/references/event-catalog.md) | 🖼️ [Pedoman merek](../../../docs/project/brand.md) |
-| 🎓 [Panduan teori desain suara (Arab)](../../../resolui/references/sound-design-guide-ar.md) | |
+| 🎓 [Panduan teori desain suara (Arab)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ Bagaimana contoh ini dibuat (ringkasan)
 
