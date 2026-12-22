@@ -5,6 +5,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 - Skill: new `references/craft.md` (client understanding, finishing) and `references/sources.md`; the Arabic theory guide moved to `docs/guides/`.
 - Docs grouped by type (`start/`, `guides/`, `project/`), one folder per language under `docs/i18n/`; getting started translated into all languages.
 - Website rebuilt as pre-rendered static pages: faster first paint, scroll-adaptive background without blur filters, seamless before/after player, grouped docs sidebar, highlighted code.
+- `analyze_video.py`: the motion pass streams frames from `ffmpeg` instead of buffering the clip, so peak memory
+  stays flat (~220 MB) at any length: a 2-minute clip used to be OOM-killed. A video `ffprobe` cannot read now
+  exits with a clear message instead of a `KeyError`.
 
 ## [1.0.0] — 2026-12-21
 ### Added
