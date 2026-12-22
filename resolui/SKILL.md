@@ -216,7 +216,9 @@ Save each version as `vN` (keep the old files) and tell the user precisely what 
   clean VO track; mix VO on top and lower SFX −4 dB, keep SFX out of 1–4 kHz where possible (or duck). If it has music they
   want to keep, ask for the stem; do not guess.
 - **Long videos (> 60 s):** analyze with a lower `--sheet-fps` (0.5–1), work section by section, keep ONE key, vary the pad
-  per section, and re-use the same sound for the same recurring action (every click sounds like a click).
+  per section, and re-use the same sound for the same recurring action (every click sounds like a click). Length costs
+  nothing in memory (the motion pass streams frames, a few tens of MB whatever the duration); `--sheet-fps` is what
+  controls how many contact sheets you have to look at.
 - **Vertical / social (9:16):** denser cuts → fewer layers per event; target -14..-16 LUFS; keep first 0.5 s eventful (hook).
 - **No UI, cinematic/product footage:** use `whoosh`+`thump`+`chord` and `premium_dark`; avoid key-ticks.
 - **Very fast cuts (> 3/s):** only the strongest cut gets a transition sound; the rest get a quiet tick or silence.

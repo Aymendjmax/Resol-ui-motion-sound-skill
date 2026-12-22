@@ -1,4 +1,4 @@
-import json, os, shutil, subprocess, sys
+import json, os, shutil, subprocess, sys, time
 import numpy as np
 import pytest
 
@@ -93,3 +93,40 @@ def test_skill_is_self_contained():
     for f in ("events.json", "sound_map.md"):
         a, b = (open(os.path.join(d, "examples", "clyro", f), "rb").read() for d in (ROOT, SK))
         assert a == b
+
+
+def _peak_rss_mb(cmd):
+    """Run cmd and sample the child's peak RSS (VmHWM) from /proc. Returns (returncode, peak_mb, stderr)."""
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    peak = 0
+    while proc.poll() is None:
+        try:
+            with open("/proc/%d/status" % proc.pid) as f:
+                for line in f:
+                    if line.startswith("VmHWM:"):
+                        peak = max(peak, int(line.split()[1]) // 1024)
+                        break
+        except OSError:
+            pass
+        time.sleep(0.02)
+    _, err = proc.communicate()
+    return proc.returncode, peak, err.decode("utf-8", "replace")
+
+
+@pytest.mark.skipif(not have_ffmpeg, reason="ffmpeg not installed")
+@pytest.mark.skipif(not os.path.exists("/proc/self/status"), reason="/proc is needed to sample memory")
+def test_long_video_analysis_uses_constant_memory(tmp_path):
+    """Two minutes of video must not be buffered: memory has to stay flat as the clip gets longer."""
+    video = tmp_path / "long.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc2=size=320x180:rate=30:duration=120",
+                    "-pix_fmt", "yuv420p", str(video)], check=True, capture_output=True)
+    out = tmp_path / "an"
+    rc, peak_mb, err = _peak_rss_mb([sys.executable, os.path.join(SK, "scripts", "analyze_video.py"),
+                                     str(video), "--out", str(out)])
+    assert rc == 0, err
+    an = json.load(open(out / "analysis.json"))
+    assert abs(an["duration_s"] - 120) < 0.5
+    assert len(an["motion_peaks"]) >= 1
+    energy = np.load(out / "motion_energy.npy")
+    assert abs(len(energy) - 120 * 30) < 40
+    assert peak_mb < 300, f"analyze_video peaked at {peak_mb} MB on a 120 s clip"
