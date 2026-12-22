@@ -8,7 +8,7 @@
 ```bash
 cd resolui
 python scripts/render.py --project ../examples/clyro/events.json --palette soft_gear --out /tmp/raw.wav
-python scripts/master_mux.py --raw /tmp/raw.wav --video ../examples/clyro/source_silent.mp4 \
+python scripts/master_mux.py --raw /tmp/raw.wav --video ../examples/clyro/source_silent.mp4 --palette soft_gear \
        --out-wav /tmp/final.wav --out-video /tmp/result.mp4
 python scripts/verify.py /tmp/final.wav --png /tmp/qa.png
 ```
@@ -21,7 +21,7 @@ python scripts/analyze_video.py my_video.mp4 --out ../work/analysis     # then L
 python scripts/draft_events.py ../work/analysis/analysis.json --out ../work/events.json   # timing-only draft
 # edit ../work/events.json to match what you actually see (see references/event-catalog.md)
 python scripts/render.py --project ../work/events.json --palette glass_minimal --out ../work/raw.wav
-python scripts/master_mux.py --raw ../work/raw.wav --video my_video.mp4 --out-wav ../work/final.wav --out-video ../work/my_video_sound.mp4
+python scripts/master_mux.py --raw ../work/raw.wav --video my_video.mp4 --palette glass_minimal --out-wav ../work/final.wav --out-video ../work/my_video_sound.mp4
 python scripts/verify.py ../work/final.wav --analysis ../work/analysis/analysis.json
 ```
 `work/` is git-ignored.
