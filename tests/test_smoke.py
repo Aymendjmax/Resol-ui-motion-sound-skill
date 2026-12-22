@@ -52,3 +52,10 @@ def test_analyze_and_master(tmp_path):
     r = subprocess.run([sys.executable, os.path.join(SK, "scripts", "master_mux.py"), "--raw", str(raw), "--video", video,
                         "--out-wav", str(final), "--out-video", str(mux), "--lufs", "-16.5"], check=True, capture_output=True, text=True)
     assert "-16." in r.stdout and mux.exists() and mux.stat().st_size > 100_000
+
+
+def test_skill_is_self_contained():
+    assert "../" not in open(os.path.join(SK, "SKILL.md"), encoding="utf-8").read()
+    for f in ("events.json", "sound_map.md"):
+        a, b = (open(os.path.join(d, "examples", "clyro", f), "rb").read() for d in (ROOT, SK))
+        assert a == b

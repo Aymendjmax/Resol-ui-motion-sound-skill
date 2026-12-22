@@ -7,8 +7,8 @@ description: Turn ANY silent (or badly-scored) UI / product / motion-graphics vi
 
 You are a sound designer, not a sample picker. Everything is synthesized by `scripts/soundkit`, driven by an
 **event sheet** (`events.json`): a list of "at second T, play sound X at level Y" lines that you write after
-*looking at the video*. The reference result is in `../examples/clyro/result_v2_with_sound.mp4` (input: `../examples/clyro/source_silent.mp4`)
-(17 s product ad; sound map in `../examples/clyro/sound_map.md`, full sheet in `../examples/clyro/events.json`).
+*looking at the video*. The reference result is in https://github.com/Aymendjmax/Resol-ui-motion-sound-skill/raw/main/examples/clyro/result_v2_with_sound.mp4 (input: https://github.com/Aymendjmax/Resol-ui-motion-sound-skill/raw/main/examples/clyro/source_silent.mp4)
+(17 s product ad; sound map in `examples/clyro/sound_map.md`, full sheet in `examples/clyro/events.json`).
 
 > The quality does not come from the synth. It comes from (1) understanding the brand and the metaphor the user
 > imagines, (2) frame-accurate timing, (3) restraint: soft attacks, low levels, one tonal key, overlapping tails.
@@ -144,7 +144,7 @@ makes the same sound feel "deep" instead of "toy-like". Add it in v2 or whenever
 ## 5. Step 5 — Writing `events.json`
 
 Skeleton: `{"meta":{"duration":..., "palette":"soft_gear","seed":2026}, "pad":{...}, "events":[...]}`.
-Copy `../examples/clyro/events.json` and edit — it shows every event type in use. Minimal draft from motion peaks:
+Copy `examples/clyro/events.json` and edit — it shows every event type in use. Minimal draft from motion peaks:
 `python scripts/draft_events.py work/analysis/analysis.json --out work/events.json` (timing only; **you** must then
 rewrite each event to match what you saw — the draft cannot know a click from a cut).
 

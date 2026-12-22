@@ -11,6 +11,8 @@
 
 ![license](https://img.shields.io/badge/license-MIT-D26C14?labelColor=1F1B33) ![python](https://img.shields.io/badge/python-3.9%2B-D26C14?labelColor=1F1B33) ![AI skill](https://img.shields.io/badge/AI%20skill-ready-D26C14?labelColor=1F1B33) ![audio](https://img.shields.io/badge/audio-100%25%20synthesized-D26C14?labelColor=1F1B33) ![docs](https://img.shields.io/badge/docs-13%20languages-D26C14?labelColor=1F1B33)
 
+**[aymendjmax.github.io/Resol-ui-motion-sound-skill](https://aymendjmax.github.io/Resol-ui-motion-sound-skill/)**
+
 </div>
 
 ---
@@ -71,10 +73,15 @@ python scripts/verify.py /tmp/final.wav --png /tmp/qa.png
 `resolui/` 文件夹是一个自包含的技能。其入口文件会告诉 AI 如何访谈用户、分析任意视频、选择调色板并交付： [`resolui/SKILL.md`](../../resolui/SKILL.md)
 
 ```bash
-# Claude Code — project skill
-cp -r resolui .claude/skills/resolui-motion-sound
-# Claude Code — personal skill
+# Claude Code (project: .claude/skills)
 cp -r resolui ~/.claude/skills/resolui-motion-sound
+# create the parent folder first: mkdir -p <skills folder>
+# Codex (project: .agents/skills)
+cp -r resolui ~/.agents/skills/resolui-motion-sound
+# Antigravity (project: .agents/skills)
+cp -r resolui ~/.gemini/config/skills/resolui-motion-sound
+# Cursor
+cp -r resolui ~/.cursor/skills/resolui-motion-sound
 # Other agents / claude.ai: zip the `resolui/` folder (or point the agent at resolui/SKILL.md)
 ```
 

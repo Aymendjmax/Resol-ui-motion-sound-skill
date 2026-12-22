@@ -40,6 +40,8 @@ def build(code, rtl):
 
 {badges}
 
+**[aymendjmax.github.io/Resol-ui-motion-sound-skill](https://aymendjmax.github.io/Resol-ui-motion-sound-skill/)**
+
 </div>
 
 ---
@@ -101,10 +103,15 @@ python scripts/verify.py /tmp/final.wav --png /tmp/qa.png
 {s["skill_txt"]} [`resolui/SKILL.md`]({P}resolui/SKILL.md)
 
 ```bash
-# Claude Code — project skill
-cp -r resolui .claude/skills/resolui-motion-sound
-# Claude Code — personal skill
+# Claude Code (project: .claude/skills)
 cp -r resolui ~/.claude/skills/resolui-motion-sound
+# create the parent folder first: mkdir -p <skills folder>
+# Codex (project: .agents/skills)
+cp -r resolui ~/.agents/skills/resolui-motion-sound
+# Antigravity (project: .agents/skills)
+cp -r resolui ~/.gemini/config/skills/resolui-motion-sound
+# Cursor
+cp -r resolui ~/.cursor/skills/resolui-motion-sound
 # Other agents / claude.ai: zip the `resolui/` folder (or point the agent at resolui/SKILL.md)
 ```
 
