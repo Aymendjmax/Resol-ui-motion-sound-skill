@@ -6,7 +6,7 @@ import hljs from 'highlight.js';
 import UI from './i18n.mjs';
 
 const HERE = path.dirname(new URL(import.meta.url).pathname), ROOT = path.join(HERE, '..'), OUT = path.join(HERE, 'dist'), NM = path.join(HERE, 'node_modules');
-const { langs, strings, stars } = JSON.parse(fs.readFileSync(0, 'utf8'));
+const { langs, strings } = JSON.parse(fs.readFileSync(0, 'utf8'));
 const REPO = 'https://github.com/Aymendjmax/Resol-ui-motion-sound-skill', SITE = 'https://www.resolui.of.to';
 // Rendered hourly by github.com/Aymendjmax/resolui-social-cover, so star changes never rebuild the site.
 const COVER = 'https://raw.githubusercontent.com/Aymendjmax/resolui-social-cover/main/cover.png';
@@ -88,7 +88,7 @@ function shell({ l, rel, route, heading, main, mermaid }) {
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="glass"><a class="brand" href="${home}"><img class="logo-d" src="${rel}assets/logo-dark.svg" alt="Resolui" width="112" height="32"><img class="logo-l" src="${rel}assets/logo-light.svg" alt="Resolui" width="112" height="32"></a>
 <a class="tool" href="${home}docs/overview/" aria-label="${u.docs}">${ic('book-open')}<span class="wide">${u.docs}</span></a>
-<a class="tool" href="${REPO}" target="_blank" rel="noopener" aria-label="GitHub">${brand('github')}${ic('star').replace('class="i"', 'class="i star"')}<span id="stars">${stars ?? ''}</span></a>
+<a class="tool" href="${REPO}" target="_blank" rel="noopener" aria-label="GitHub">${brand('github')}${ic('star').replace('class="i"', 'class="i star"')}<span id="stars"></span></a>
 <details class="langs"><summary class="tool" aria-label="Language">${ic('languages')}<span>${l.slice(0, 2).toUpperCase()}</span></summary><div class="menu">${menu}</div></details>
 <button class="tool" id="theme" type="button" aria-label="Theme"><span class="sun">${ic('sun')}</span><span class="moon">${ic('moon')}</span></button></header>
 <main data-copied="${esc(u.copied)}">${main}</main>
@@ -148,7 +148,6 @@ copy(path.join(ROOT, 'examples/clyro/result_v2_with_sound.mp4'), 'assets/demo.mp
 copy(path.join(ROOT, 'assets/media/poster-video.jpg'), 'assets/poster.jpg');
 copy(path.join(ROOT, 'assets/brand/resolui-icon-dark.svg'), 'assets/icon.svg');
 for (const k of ['dark', 'light']) copy(path.join(ROOT, `assets/brand/resolui-logo-${k}.svg`), `assets/logo-${k}.svg`);
-write('.nojekyll', '');
 /* ---------- Cloudflare Pages ---------- */
 // Without a 404.html, Pages serves the home page for every unknown URL.
 const nf = `<section class="hero"><h1>404</h1><div class="row"><a class="btn pri" href="/">Resolui</a></div></section>`;

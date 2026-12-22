@@ -1,6 +1,8 @@
 name: CI
 on:
-  push: { branches: [main] }
+  push:
+    branches: [main]
+    paths: ['resolui/**', 'tests/**', 'tools/**', 'examples/**', 'docs/i18n/**', README.md, pyproject.toml, requirements.txt, .github/workflows/ci.yml]
   pull_request:
 jobs:
   test:
