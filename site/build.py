@@ -1,4 +1,4 @@
-import json,re,base64,glob,subprocess,urllib.request,os
+import json,re,base64,glob,subprocess,urllib.request,os,card
 HERE=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(HERE)+'/';os.chdir(HERE)
 subprocess.run('npm ci --silent',shell=True,check=True)
 def rd(p): return open(R+p,encoding='utf8').read()
@@ -10,8 +10,9 @@ def br(*ns):
         if os.path.exists(p): return open(p).read().replace('<svg','<svg class="i"',1)
     print('missing',ns); return ic('terminal')
 def uri(p,m): return f'data:{m};base64,'+base64.b64encode(open(R+p,'rb').read()).decode()
-try: stars=json.load(urllib.request.urlopen('https://api.github.com/repos/Aymendjmax/Resol-ui-motion-sound-skill'))['stargazers_count']
-except Exception as e: stars=0;print(e)
+h={'Authorization':'Bearer '+os.environ['GITHUB_TOKEN']} if os.environ.get('GITHUB_TOKEN') else {}
+try: stars=json.load(urllib.request.urlopen(urllib.request.Request('https://api.github.com/repos/Aymendjmax/Resol-ui-motion-sound-skill',headers=h),timeout=30))['stargazers_count']
+except Exception as e: stars=None;print(e)
 EMO=re.compile('[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]\\s?')
 def md(p): return EMO.sub('',rd(p))
 pages={'overview':['Overview','README.md'],'start':['Getting started','docs/getting-started.md'],'arch':['Architecture','docs/architecture.md'],'skill':['SKILL.md','resolui/SKILL.md'],'events':['Event catalog','resolui/references/event-catalog.md'],'identity':['Identity recipes','resolui/references/identity-recipes.md'],'interview':['Interview bank','resolui/references/interview-question-bank.md'],'guide':['دليل تصميم الصوت','resolui/references/sound-design-guide-ar.md'],'soundmap':['Clyro sound map','examples/clyro/sound_map.md'],'story':['How we built it','docs/how-we-built-it.md'],'brand':['Brand','docs/brand.md'],'contrib':['Contributing','CONTRIBUTING.md'],'changes':['Changelog','CHANGELOG.md']}
@@ -48,6 +49,6 @@ data['I'].update({k:ic(v) for k,v in dict(play='play',dl='download',menu='menu',
 data['I'].update({'f%d'%i:ic(n) for i,n in enumerate(['clapperboard','message-circle','audio-waveform','ruler'])})
 H=open(os.path.join(HERE,'template.html'),encoding='utf8').read()
 H=H.replace('@MARKED@','<script>'+open('node_modules/marked/marked.min.js').read()+'</script>')
-for k,v in {'ICON':uri('assets/brand/resolui-icon-dark.svg','image/svg+xml'),'REPO':repo,'GH':br('github'),'STAR':ic('star').replace('class="i"','class="i star"'),'N':str(stars) if stars else '1','SUN':ic('sun'),'MOON':ic('moon'),'LD':logo['dark'],'LL':logo['light'],'DL':ic('download'),'PLAY':ic('play'),'DATA':json.dumps(data,ensure_ascii=False).replace('</','<\\/')}.items(): H=H.replace('@'+k+'@',v)
-os.makedirs('dist',exist_ok=True);open('dist/.nojekyll','w');open('dist/CNAME','w').write('resol-ui.3ii.us.ci\n');open('dist/index.html','w',encoding='utf8').write(H)
+for k,v in {'ICON':uri('assets/brand/resolui-icon-dark.svg','image/svg+xml'),'REPO':repo,'GH':br('github'),'STAR':ic('star').replace('class="i"','class="i star"'),'N':'' if stars is None else str(stars),'OGV':str(stars or 0),'SUN':ic('sun'),'MOON':ic('moon'),'LD':logo['dark'],'LL':logo['light'],'DL':ic('download'),'PLAY':ic('play'),'DATA':json.dumps(data,ensure_ascii=False).replace('</','<\\/')}.items(): H=H.replace('@'+k+'@',v)
+os.makedirs('dist',exist_ok=True);card.render(os.path.join(HERE,'dist','og.png'),stars);open('dist/.nojekyll','w');open('dist/CNAME','w').write('resol-ui.3ii.us.ci\n');open('dist/index.html','w',encoding='utf8').write(H)
 print(len(H)//1024,'KB stars',stars)
