@@ -124,7 +124,7 @@ Resol-ui-motion-sound-skill/
 | 🤖 [دليل تشغيل الـ AI](../../../resolui/SKILL.md) | 🚀 [البدء السريع](../../../docs/i18n/ar/start/getting-started.md) |
 | 🎤 [بنك أسئلة الاستجواب](../../../resolui/references/interview-question-bank.md) | 🏗️ [البنية](../../../docs/i18n/ar/project/architecture.md) |
 | 🎨 [وصفات الهويات](../../../resolui/references/identity-recipes.md) | 📖 [كيف صُنع المثال](../../../docs/i18n/ar/guides/how-we-built-it.md) |
-| 🧾 [كتالوج الأحداث](../../../resolui/references/event-catalog.md) | 🖼️ [دليل الهوية البصرية](../../../docs/project/brand.md) |
+| 🧾 [كتالوج الأحداث](../../../resolui/references/event-catalog.md) | 🖼️ [دليل الهوية البصرية](../../../docs/i18n/ar/project/brand.md) |
 | 🎓 [الدليل الشامل لتصميم الصوت (عربي)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ كيف صُنع المثال (ملخص)
@@ -138,7 +138,7 @@ Resol-ui-motion-sound-skill/
 
 ## 🎨 الهوية
 
-شعار Resolui هو *ري · صول · دو*: نغمتان مجوّفتان تنتظران ونغمة مصمتة استقرت. الشعار يتكيف مع الوضعين الفاتح والداكن. [دليل الهوية البصرية](../../../docs/project/brand.md)
+شعار Resolui هو *ري · صول · دو*: نغمتان مجوّفتان تنتظران ونغمة مصمتة استقرت. الشعار يتكيف مع الوضعين الفاتح والداكن. [دليل الهوية البصرية](../../../docs/i18n/ar/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 

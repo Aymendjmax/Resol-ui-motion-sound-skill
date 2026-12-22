@@ -38,8 +38,11 @@ const GROUPS = [
 const PAGES = GROUPS.flatMap(g => g[1]);
 const source = (slug, file, l) => {
   if (l !== 'en') {
-    const tr = slug === 'overview' ? `docs/i18n/${l}/README.md` : file.startsWith('docs/') ? file.replace('docs/', `docs/i18n/${l}/`) : null;
-    if (tr && exists(tr)) return [tr, l];
+    const rel = slug === 'overview' ? 'README.md' : file.startsWith('docs/') ? file.slice(5)
+      : file.startsWith('resolui/') ? `skill/${path.posix.basename(file)}`
+      : { soundmap: 'guides/sound_map.md', contrib: 'project/contributing.md', changes: 'project/changelog.md' }[slug];
+    const tr = `docs/i18n/${l}/${rel}`;
+    if (exists(tr)) return [tr, l];
   }
   return [file, slug === 'guide' ? 'ar' : 'en'];
 };
