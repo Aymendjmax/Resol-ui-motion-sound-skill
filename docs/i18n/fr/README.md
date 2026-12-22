@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-Entretien → analyse → feuille d'événements → rendu → mastering → vérification. Détails : [Architecture](../../../docs/project/architecture.md)
+Entretien → analyse → feuille d'événements → rendu → mastering → vérification. Détails : [Architecture](../../../docs/i18n/fr/project/architecture.md)
 
 ## 🚀 Démarrage rapide
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [Manuel d'exploitation pour l'IA](../../../resolui/SKILL.md) | 🚀 [Prise en main](../../../docs/i18n/fr/start/getting-started.md) |
-| 🎤 [Banque de questions d'entretien](../../../resolui/references/interview-question-bank.md) | 🏗️ [Architecture](../../../docs/project/architecture.md) |
-| 🎨 [Recettes d'identité](../../../resolui/references/identity-recipes.md) | 📖 [Comment l'exemple a été fait](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [Catalogue d'événements](../../../resolui/references/event-catalog.md) | 🖼️ [Charte de marque](../../../docs/project/brand.md) |
+| 🎤 [Banque de questions d'entretien](../../../resolui/references/interview-question-bank.md) | 🏗️ [Architecture](../../../docs/i18n/fr/project/architecture.md) |
+| 🎨 [Recettes d'identité](../../../resolui/references/identity-recipes.md) | 📖 [Comment l'exemple a été fait](../../../docs/i18n/fr/guides/how-we-built-it.md) |
+| 🧾 [Catalogue d'événements](../../../resolui/references/event-catalog.md) | 🖼️ [Charte de marque](../../../docs/i18n/fr/project/brand.md) |
 | 🎓 [Guide théorique du sound design (arabe)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ Comment l'exemple a été fait (résumé)
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. Rendu, mesure : la réverbération couvrait le son direct, corrigé — puis ajout d'une *couche de profondeur* grave après une seule phrase de retour.
 4. Le script ponctuel est devenu un moteur de feuilles d'événements + palettes + entretien, pour que toute vidéo suive le même chemin.
 
-**[Lire toute l'histoire →](../../../docs/guides/how-we-built-it.md)**
+**[Lire toute l'histoire →](../../../docs/i18n/fr/guides/how-we-built-it.md)**
 
 ## 🎨 Marque
 
-Le symbole de Resolui est *Ré · Sol · Do* : deux notes creuses qui attendent, une note pleine qui s'est posée. Les logos s'adaptent aux thèmes clair et sombre. [Charte de marque](../../../docs/project/brand.md)
+Le symbole de Resolui est *Ré · Sol · Do* : deux notes creuses qui attendent, une note pleine qui s'est posée. Les logos s'adaptent aux thèmes clair et sombre. [Charte de marque](../../../docs/i18n/fr/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
