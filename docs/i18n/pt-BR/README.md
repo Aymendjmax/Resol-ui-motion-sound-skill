@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-Entrevista → análise → planilha de eventos → renderização → masterização → verificação. Detalhes: [Arquitetura](../../../docs/project/architecture.md)
+Entrevista → análise → planilha de eventos → renderização → masterização → verificação. Detalhes: [Arquitetura](../../../docs/i18n/pt-BR/project/architecture.md)
 
 ## 🚀 Início rápido
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [Manual de operação para a IA](../../../resolui/SKILL.md) | 🚀 [Primeiros passos](../../../docs/i18n/pt-BR/start/getting-started.md) |
-| 🎤 [Banco de perguntas da entrevista](../../../resolui/references/interview-question-bank.md) | 🏗️ [Arquitetura](../../../docs/project/architecture.md) |
-| 🎨 [Receitas de identidade](../../../resolui/references/identity-recipes.md) | 📖 [Como o exemplo foi feito](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [Catálogo de eventos](../../../resolui/references/event-catalog.md) | 🖼️ [Guia da marca](../../../docs/project/brand.md) |
+| 🎤 [Banco de perguntas da entrevista](../../../resolui/references/interview-question-bank.md) | 🏗️ [Arquitetura](../../../docs/i18n/pt-BR/project/architecture.md) |
+| 🎨 [Receitas de identidade](../../../resolui/references/identity-recipes.md) | 📖 [Como o exemplo foi feito](../../../docs/i18n/pt-BR/guides/how-we-built-it.md) |
+| 🧾 [Catálogo de eventos](../../../resolui/references/event-catalog.md) | 🖼️ [Guia da marca](../../../docs/i18n/pt-BR/project/brand.md) |
 | 🎓 [Guia teórico de design de som (árabe)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ Como o exemplo foi feito (resumo)
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. Renderizamos, medimos, achamos o reverb mais alto que o som direto e corrigimos — depois adicionamos uma *camada de profundidade* grave após uma frase de feedback.
 4. Transformamos o script avulso em um motor de planilhas de eventos + paletas + entrevista, para que qualquer vídeo siga o mesmo caminho.
 
-**[Leia a história completa →](../../../docs/guides/how-we-built-it.md)**
+**[Leia a história completa →](../../../docs/i18n/pt-BR/guides/how-we-built-it.md)**
 
 ## 🎨 Marca
 
-O símbolo da Resolui é *Ré · Sol · Dó*: duas notas vazadas esperando, uma nota cheia que se assentou. Os logos se adaptam aos temas claro e escuro. [Guia da marca](../../../docs/project/brand.md)
+O símbolo da Resolui é *Ré · Sol · Dó*: duas notas vazadas esperando, uma nota cheia que se assentou. Os logos se adaptam aos temas claro e escuro. [Guia da marca](../../../docs/i18n/pt-BR/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
