@@ -39,6 +39,10 @@ const GROUPS = [
 ];
 const PAGES = GROUPS.flatMap(g => g[1]);
 const source = (slug, file, l) => {
+  if (l === 'en' && slug === 'guide') {
+    const tr = 'docs/i18n/en/guides/sound-design-guide-ar.md';
+    if (exists(tr)) return [tr, 'en'];
+  }
   if (l !== 'en') {
     const rel = slug === 'overview' ? 'README.md' : file.startsWith('docs/') ? file.slice(5)
       : file.startsWith('resolui/') ? `skill/${path.posix.basename(file)}`
