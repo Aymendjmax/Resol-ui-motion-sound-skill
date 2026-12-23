@@ -12,6 +12,9 @@ All notable changes to this project are documented here. Format: [Keep a Changel
   are drawn from a decimated copy with a capped number of time columns, so a 3-minute mix finishes in seconds
   (~600 MB) instead of being OOM-killed with no report at all. The printed loudness, bands, offsets and flags
   are unchanged.
+- `master_mux.py`: the muxed video keeps its full length. A sound sheet shorter than the clip used to cut the
+  picture down to the length of the sound (`-shortest`); the audio is now padded with silence instead, and the
+  run says whether it padded or trimmed.
 - Docs grouped by type (`start/`, `guides/`, `project/`), one folder per language under `docs/i18n/`; getting started translated into all languages.
 - Website rebuilt as pre-rendered static pages: faster first paint, scroll-adaptive background without blur filters, seamless before/after player, grouped docs sidebar, highlighted code.
 - `analyze_video.py`: the motion pass streams frames from `ffmpeg` instead of buffering the clip, so peak memory
