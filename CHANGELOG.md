@@ -3,6 +3,11 @@ All notable changes to this project are documented here. Format: [Keep a Changel
 
 ## Unreleased
 - Skill: new `references/craft.md` (client understanding, finishing) and `references/sources.md`; the Arabic theory guide moved to `docs/guides/`.
+- Packaging: `pip install .` now installs the skill instead of an empty wheel. `resolui` is a real package
+  (`resolui/`), `soundkit` installs as the engine behind it, `SKILL.md`, `references/` and `palettes/` ship as
+  package data, and five console commands (`resolui-analyze`, `resolui-draft`, `resolui-render`,
+  `resolui-master`, `resolui-verify`) run the same tools as the scripts. The scripts gained a `main(argv)`
+  entry so both paths share one implementation.
 - Docs grouped by type (`start/`, `guides/`, `project/`), one folder per language under `docs/i18n/`; getting started translated into all languages.
 - Website rebuilt as pre-rendered static pages: faster first paint, scroll-adaptive background without blur filters, seamless before/after player, grouped docs sidebar, highlighted code.
 - `analyze_video.py`: the motion pass streams frames from `ffmpeg` instead of buffering the clip, so peak memory
