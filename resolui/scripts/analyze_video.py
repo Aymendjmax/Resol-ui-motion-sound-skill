@@ -69,13 +69,13 @@ def motion_energy(video):
     return np.concatenate(d)
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("--out", default="analysis")
     ap.add_argument("--sheet-fps", type=float, default=2.0, help="frames per second for contact sheets")
     ap.add_argument("--at", default="", help="comma list of times (s) -> labelled montage zoom.png")
     ap.add_argument("--prominence", type=float, default=0.7)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     os.makedirs(a.out, exist_ok=True)
     pr = sh(["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type,codec_name,width,height,r_frame_rate",
              "-of", "json", a.video])

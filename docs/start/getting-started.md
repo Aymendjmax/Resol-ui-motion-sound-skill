@@ -4,6 +4,10 @@
 - Python 3.9+ · `pip install -r resolui/requirements.txt` (numpy, scipy, matplotlib)
 - `ffmpeg` and `ffprobe` on your `PATH`
 
+Either use the scripts straight out of the folder (`python resolui/scripts/render.py ...`), or install the
+package: `pip install .` puts the same five tools on your `PATH` as `resolui-analyze`, `resolui-draft`,
+`resolui-render`, `resolui-master` and `resolui-verify`.
+
 ## 2. Try the bundled example (≈ 10 seconds)
 ```bash
 cd resolui

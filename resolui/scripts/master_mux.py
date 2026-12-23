@@ -23,7 +23,7 @@ def measure(path):
     return I, LRA, TP
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True)
     ap.add_argument("--out-wav", required=True)
@@ -31,7 +31,7 @@ def main():
     ap.add_argument("--palette", default=None, help="palette name (palettes/<name>.json) or a path; its master.lufs and master.limit become the defaults")
     ap.add_argument("--lufs", type=float, default=None, help="integrated target in LUFS (default: the palette's master.lufs, else -16.5)")
     ap.add_argument("--limit", type=float, default=None, help="linear ceiling (default: the palette's master.limit, else 0.84 = -1.5 dBFS)")
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     pal = load_palette(a.palette, os.path.join(os.path.dirname(__file__), "..", "palettes")) if a.palette else None
     master = (pal or {}).get("master", {})
     lufs = a.lufs if a.lufs is not None else master.get("lufs", DEFAULT_LUFS)

@@ -11,11 +11,11 @@ def load(path):
     return np.frombuffer(raw, np.float32).reshape(-1, 2), 48000
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("audio"); ap.add_argument("--analysis"); ap.add_argument("--png")
     ap.add_argument("--target-lufs", type=float, default=-16.5)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     x, sr = load(a.audio); m = x.mean(axis=1)
     r = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", a.audio, "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True)
     t = r.stderr.split("Summary:")[-1]

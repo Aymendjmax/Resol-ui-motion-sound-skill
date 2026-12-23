@@ -1,3 +1,7 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
 [project]
 name = "resolui-motion-sound"
 version = "1.0.0"
@@ -8,8 +12,23 @@ license = { text = "MIT" }
 dependencies = ["numpy", "scipy", "matplotlib"]
 keywords = ["sound-design", "ui-sound", "motion-graphics", "ai-skill", "audio-synthesis"]
 
+[project.scripts]
+resolui-analyze = "resolui.cli:analyze"
+resolui-draft = "resolui.cli:draft"
+resolui-render = "resolui.cli:render"
+resolui-master = "resolui.cli:master"
+resolui-verify = "resolui.cli:verify"
+
+# The skill folder is the package: resolui/ holds SKILL.md, references, palettes and scripts, and
+# soundkit/ (the synthesis engine) sits inside scripts/ where the tools import it from.
 [tool.setuptools]
-packages = []
+packages = ["resolui", "resolui.scripts", "soundkit"]
+
+[tool.setuptools.package-dir]
+soundkit = "resolui/scripts/soundkit"
+
+[tool.setuptools.package-data]
+resolui = ["SKILL.md", "references/*.md", "palettes/*.json", "examples/clyro/*.json", "examples/clyro/*.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

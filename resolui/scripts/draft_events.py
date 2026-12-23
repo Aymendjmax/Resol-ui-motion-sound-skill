@@ -7,11 +7,11 @@ import argparse, json
 SCALE = ["D5", "E5", "F#5", "A5", "B5", "D6"]
 
 
-def main():
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("analysis"); ap.add_argument("--out", default="events.json"); ap.add_argument("--palette", default="soft_gear")
     ap.add_argument("--big", type=float, default=25.0); ap.add_argument("--mid", type=float, default=5.0)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     an = json.load(open(a.analysis)); dur = an["duration_s"]
     ev = [{"t": 0.0, "fx": "whoosh", "db": -34, "dur": 0.5, "f0": 600, "f1": 2200, "peak": 0.6, "_c": "breath-in"},
           {"t": 0.10, "fx": "bell", "db": -23, "note": "D4", "dur": 2.4, "rv": 0.55, "_c": "opening tone"}]
