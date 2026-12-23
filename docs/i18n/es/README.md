@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-Entrevista → análisis → hoja de eventos → render → masterización → verificación. Detalles: [Arquitectura](../../../docs/project/architecture.md)
+Entrevista → análisis → hoja de eventos → render → masterización → verificación. Detalles: [Arquitectura](../../../docs/i18n/es/project/architecture.md)
 
 ## 🚀 Inicio rápido
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [Manual de operación para la IA](../../../resolui/SKILL.md) | 🚀 [Primeros pasos](../../../docs/i18n/es/start/getting-started.md) |
-| 🎤 [Banco de preguntas de entrevista](../../../resolui/references/interview-question-bank.md) | 🏗️ [Arquitectura](../../../docs/project/architecture.md) |
-| 🎨 [Recetas de identidad](../../../resolui/references/identity-recipes.md) | 📖 [Cómo se hizo el ejemplo](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [Catálogo de eventos](../../../resolui/references/event-catalog.md) | 🖼️ [Guía de marca](../../../docs/project/brand.md) |
+| 🎤 [Banco de preguntas de entrevista](../../../resolui/references/interview-question-bank.md) | 🏗️ [Arquitectura](../../../docs/i18n/es/project/architecture.md) |
+| 🎨 [Recetas de identidad](../../../resolui/references/identity-recipes.md) | 📖 [Cómo se hizo el ejemplo](../../../docs/i18n/es/guides/how-we-built-it.md) |
+| 🧾 [Catálogo de eventos](../../../resolui/references/event-catalog.md) | 🖼️ [Guía de marca](../../../docs/i18n/es/project/brand.md) |
 | 🎓 [Guía teórica de diseño de sonido (árabe)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ Cómo se hizo el ejemplo (resumen)
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. Renderizamos, medimos, vimos que la reverb sonaba más fuerte que el sonido directo y lo corregimos; luego añadimos una *capa de profundidad* grave tras una sola frase de feedback.
 4. Convertimos el script puntual en un motor de hojas de eventos + paletas + entrevista, para que cualquier vídeo siga el mismo camino.
 
-**[Lee la historia completa →](../../../docs/guides/how-we-built-it.md)**
+**[Lee la historia completa →](../../../docs/i18n/es/guides/how-we-built-it.md)**
 
 ## 🎨 Marca
 
-La marca de Resolui es *Re · Sol · Do*: dos notas huecas que esperan y una nota sólida que ya se asentó. Los logotipos se adaptan a los temas claro y oscuro. [Guía de marca](../../../docs/project/brand.md)
+La marca de Resolui es *Re · Sol · Do*: dos notas huecas que esperan y una nota sólida que ya se asentó. Los logotipos se adaptan a los temas claro y oscuro. [Guía de marca](../../../docs/i18n/es/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
