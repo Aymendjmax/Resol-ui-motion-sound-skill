@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-इंटरव्यू → विश्लेषण → इवेंट शीट → रेंडर → मास्टरिंग → सत्यापन। विवरण: [आर्किटेक्चर](../../../docs/project/architecture.md)
+इंटरव्यू → विश्लेषण → इवेंट शीट → रेंडर → मास्टरिंग → सत्यापन। विवरण: [आर्किटेक्चर](../../../docs/i18n/hi/project/architecture.md)
 
 ## 🚀 जल्दी शुरू करें
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [AI संचालन मैनुअल](../../../resolui/SKILL.md) | 🚀 [शुरुआत](../../../docs/i18n/hi/start/getting-started.md) |
-| 🎤 [इंटरव्यू प्रश्न बैंक](../../../resolui/references/interview-question-bank.md) | 🏗️ [आर्किटेक्चर](../../../docs/project/architecture.md) |
-| 🎨 [आइडेंटिटी रेसिपी](../../../resolui/references/identity-recipes.md) | 📖 [उदाहरण कैसे बना](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [इवेंट कैटलॉग](../../../resolui/references/event-catalog.md) | 🖼️ [ब्रांड दिशानिर्देश](../../../docs/project/brand.md) |
+| 🎤 [इंटरव्यू प्रश्न बैंक](../../../resolui/references/interview-question-bank.md) | 🏗️ [आर्किटेक्चर](../../../docs/i18n/hi/project/architecture.md) |
+| 🎨 [आइडेंटिटी रेसिपी](../../../resolui/references/identity-recipes.md) | 📖 [उदाहरण कैसे बना](../../../docs/i18n/hi/guides/how-we-built-it.md) |
+| 🧾 [इवेंट कैटलॉग](../../../resolui/references/event-catalog.md) | 🖼️ [ब्रांड दिशानिर्देश](../../../docs/i18n/hi/project/brand.md) |
 | 🎓 [साउंड डिज़ाइन सिद्धांत गाइड (अरबी)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ उदाहरण कैसे बना (सारांश)
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. रेंडर किया, मापा, पाया कि रिवर्ब सीधी आवाज़ से ज़्यादा तेज़ है और ठीक किया — फिर एक वाक्य की प्रतिक्रिया के बाद निचली *गहराई परत* जोड़ी।
 4. एक बार का स्क्रिप्ट इवेंट-शीट इंजन + पैलेट + इंटरव्यू बन गया, ताकि कोई भी वीडियो यही रास्ता अपना सके।
 
-**[पूरी कहानी पढ़ें →](../../../docs/guides/how-we-built-it.md)**
+**[पूरी कहानी पढ़ें →](../../../docs/i18n/hi/guides/how-we-built-it.md)**
 
 ## 🎨 ब्रांड
 
-Resolui का चिह्न *रे · सोल · दो* है: दो खोखले स्वर इंतज़ार में और एक ठोस स्वर जो ठहर गया। लोगो हल्के और गहरे थीम के अनुसार बदलते हैं। [ब्रांड दिशानिर्देश](../../../docs/project/brand.md)
+Resolui का चिह्न *रे · सोल · दो* है: दो खोखले स्वर इंतज़ार में और एक ठोस स्वर जो ठहर गया। लोगो हल्के और गहरे थीम के अनुसार बदलते हैं। [ब्रांड दिशानिर्देश](../../../docs/i18n/hi/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
