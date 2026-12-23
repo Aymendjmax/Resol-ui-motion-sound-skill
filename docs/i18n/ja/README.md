@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-ヒアリング → 解析 → イベントシート → レンダリング → マスタリング → 検証。詳細： [アーキテクチャ](../../../docs/project/architecture.md)
+ヒアリング → 解析 → イベントシート → レンダリング → マスタリング → 検証。詳細： [アーキテクチャ](../../../docs/i18n/ja/project/architecture.md)
 
 ## 🚀 クイックスタート
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [AI運用マニュアル](../../../resolui/SKILL.md) | 🚀 [はじめに](../../../docs/i18n/ja/start/getting-started.md) |
-| 🎤 [ヒアリング質問集](../../../resolui/references/interview-question-bank.md) | 🏗️ [アーキテクチャ](../../../docs/project/architecture.md) |
-| 🎨 [アイデンティティ・レシピ](../../../resolui/references/identity-recipes.md) | 📖 [サンプルの作り方](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [イベントカタログ](../../../resolui/references/event-catalog.md) | 🖼️ [ブランドガイドライン](../../../docs/project/brand.md) |
+| 🎤 [ヒアリング質問集](../../../resolui/references/interview-question-bank.md) | 🏗️ [アーキテクチャ](../../../docs/i18n/ja/project/architecture.md) |
+| 🎨 [アイデンティティ・レシピ](../../../resolui/references/identity-recipes.md) | 📖 [サンプルの作り方](../../../docs/i18n/ja/guides/how-we-built-it.md) |
+| 🧾 [イベントカタログ](../../../resolui/references/event-catalog.md) | 🖼️ [ブランドガイドライン](../../../docs/i18n/ja/project/brand.md) |
 | 🎓 [サウンドデザイン理論ガイド（アラビア語）](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ サンプルの作り方（要約）
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. レンダリングして測定し、リバーブが直接音より大きいことを発見して修正。その後、一言のフィードバックから低域の*深みレイヤー*を追加。
 4. 使い捨てスクリプトを、イベントシートエンジン＋パレット＋ヒアリングに発展させ、どんな動画も同じ手順で処理できるように。
 
-**[ストーリー全文を読む →](../../../docs/guides/how-we-built-it.md)**
+**[ストーリー全文を読む →](../../../docs/i18n/ja/guides/how-we-built-it.md)**
 
 ## 🎨 ブランド
 
-Resolui のマークは *Re · Sol · Do*：待っている二つの中空の音符と、落ち着いた一つの塗りつぶしの音符。ロゴはライト／ダークテーマに適応します。 [ブランドガイドライン](../../../docs/project/brand.md)
+Resolui のマークは *Re · Sol · Do*：待っている二つの中空の音符と、落ち着いた一つの塗りつぶしの音符。ロゴはライト／ダークテーマに適応します。 [ブランドガイドライン](../../../docs/i18n/ja/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
