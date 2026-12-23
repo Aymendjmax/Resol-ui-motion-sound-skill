@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-Интервью → анализ → карта событий → рендер → мастеринг → проверка. Подробнее: [Архитектура](../../../docs/project/architecture.md)
+Интервью → анализ → карта событий → рендер → мастеринг → проверка. Подробнее: [Архитектура](../../../docs/i18n/ru/project/architecture.md)
 
 ## 🚀 Быстрый старт
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [Руководство по работе для ИИ](../../../resolui/SKILL.md) | 🚀 [Быстрый старт](../../../docs/i18n/ru/start/getting-started.md) |
-| 🎤 [Банк вопросов для интервью](../../../resolui/references/interview-question-bank.md) | 🏗️ [Архитектура](../../../docs/project/architecture.md) |
-| 🎨 [Рецепты айдентики](../../../resolui/references/identity-recipes.md) | 📖 [Как сделан пример](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [Каталог событий](../../../resolui/references/event-catalog.md) | 🖼️ [Руководство по бренду](../../../docs/project/brand.md) |
+| 🎤 [Банк вопросов для интервью](../../../resolui/references/interview-question-bank.md) | 🏗️ [Архитектура](../../../docs/i18n/ru/project/architecture.md) |
+| 🎨 [Рецепты айдентики](../../../resolui/references/identity-recipes.md) | 📖 [Как сделан пример](../../../docs/i18n/ru/guides/how-we-built-it.md) |
+| 🧾 [Каталог событий](../../../resolui/references/event-catalog.md) | 🖼️ [Руководство по бренду](../../../docs/i18n/ru/project/brand.md) |
 | 🎓 [Теория саунд-дизайна (на арабском)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ Как сделан пример (кратко)
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. Отрендерили, измерили, нашли, что реверберация громче прямого звука, исправили — затем добавили низкий *слой глубины* после одной фразы обратной связи.
 4. Разовый скрипт превратился в движок карт событий + палитры + интервью, чтобы любое видео шло тем же путём.
 
-**[Читать всю историю →](../../../docs/guides/how-we-built-it.md)**
+**[Читать всю историю →](../../../docs/i18n/ru/guides/how-we-built-it.md)**
 
 ## 🎨 Бренд
 
-Знак Resolui — *Ре · Соль · До*: две полые ноты ждут, одна сплошная нота уже осела. Логотипы адаптируются к светлой и тёмной темам. [Руководство по бренду](../../../docs/project/brand.md)
+Знак Resolui — *Ре · Соль · До*: две полые ноты ждут, одна сплошная нота уже осела. Логотипы адаптируются к светлой и тёмной темам. [Руководство по бренду](../../../docs/i18n/ru/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
