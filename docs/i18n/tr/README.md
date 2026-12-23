@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-Görüşme → analiz → olay çizelgesi → render → mastering → doğrulama. Ayrıntılar: [Mimari](../../../docs/project/architecture.md)
+Görüşme → analiz → olay çizelgesi → render → mastering → doğrulama. Ayrıntılar: [Mimari](../../../docs/i18n/tr/project/architecture.md)
 
 ## 🚀 Hızlı başlangıç
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [Yapay zekâ işletim kılavuzu](../../../resolui/SKILL.md) | 🚀 [Başlarken](../../../docs/i18n/tr/start/getting-started.md) |
-| 🎤 [Görüşme soru bankası](../../../resolui/references/interview-question-bank.md) | 🏗️ [Mimari](../../../docs/project/architecture.md) |
-| 🎨 [Kimlik tarifleri](../../../resolui/references/identity-recipes.md) | 📖 [Örnek nasıl yapıldı](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [Olay kataloğu](../../../resolui/references/event-catalog.md) | 🖼️ [Marka rehberi](../../../docs/project/brand.md) |
+| 🎤 [Görüşme soru bankası](../../../resolui/references/interview-question-bank.md) | 🏗️ [Mimari](../../../docs/i18n/tr/project/architecture.md) |
+| 🎨 [Kimlik tarifleri](../../../resolui/references/identity-recipes.md) | 📖 [Örnek nasıl yapıldı](../../../docs/i18n/tr/guides/how-we-built-it.md) |
+| 🧾 [Olay kataloğu](../../../resolui/references/event-catalog.md) | 🖼️ [Marka rehberi](../../../docs/i18n/tr/project/brand.md) |
 | 🎓 [Ses tasarımı teori rehberi (Arapça)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ Örnek nasıl yapıldı (özet)
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. Render aldık, ölçtük, yankının doğrudan sesten yüksek olduğunu görüp düzelttik — sonra tek cümlelik geri bildirimle alçak bir *derinlik katmanı* ekledik.
 4. Tek seferlik betiği olay çizelgesi motoru + paletler + görüşmeye dönüştürdük; böylece her video aynı yolu izleyebilir.
 
-**[Hikâyenin tamamını oku →](../../../docs/guides/how-we-built-it.md)**
+**[Hikâyenin tamamını oku →](../../../docs/i18n/tr/guides/how-we-built-it.md)**
 
 ## 🎨 Marka
 
-Resolui'nin işareti *Re · Sol · Do*: bekleyen iki boş nota ve yerine oturmuş bir dolu nota. Logolar açık ve koyu temaya uyum sağlar. [Marka rehberi](../../../docs/project/brand.md)
+Resolui'nin işareti *Re · Sol · Do*: bekleyen iki boş nota ve yerine oturmuş bir dolu nota. Logolar açık ve koyu temaya uyum sağlar. [Marka rehberi](../../../docs/i18n/tr/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
