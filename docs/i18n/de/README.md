@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-Interview → Analyse → Event-Sheet → Rendern → Mastering → Prüfung. Details: [Architektur](../../../docs/project/architecture.md)
+Interview → Analyse → Event-Sheet → Rendern → Mastering → Prüfung. Details: [Architektur](../../../docs/i18n/de/project/architecture.md)
 
 ## 🚀 Schnellstart
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [Betriebshandbuch für die KI](../../../resolui/SKILL.md) | 🚀 [Erste Schritte](../../../docs/i18n/de/start/getting-started.md) |
-| 🎤 [Interviewfragen-Katalog](../../../resolui/references/interview-question-bank.md) | 🏗️ [Architektur](../../../docs/project/architecture.md) |
-| 🎨 [Identitäts-Rezepte](../../../resolui/references/identity-recipes.md) | 📖 [Wie das Beispiel entstand](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [Event-Katalog](../../../resolui/references/event-catalog.md) | 🖼️ [Markenrichtlinien](../../../docs/project/brand.md) |
+| 🎤 [Interviewfragen-Katalog](../../../resolui/references/interview-question-bank.md) | 🏗️ [Architektur](../../../docs/i18n/de/project/architecture.md) |
+| 🎨 [Identitäts-Rezepte](../../../resolui/references/identity-recipes.md) | 📖 [Wie das Beispiel entstand](../../../docs/i18n/de/guides/how-we-built-it.md) |
+| 🧾 [Event-Katalog](../../../resolui/references/event-catalog.md) | 🖼️ [Markenrichtlinien](../../../docs/i18n/de/project/brand.md) |
 | 🎓 [Sounddesign-Theorieleitfaden (Arabisch)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ Wie das Beispiel entstand (Zusammenfassung)
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. Gerendert, gemessen, den Hall lauter als das Direktsignal gefunden und korrigiert — dann nach einem Satz Feedback eine tiefe *Tiefenschicht* ergänzt.
 4. Aus dem Einmal-Skript wurde eine Event-Sheet-Engine + Paletten + Interview, damit jedes Video denselben Weg gehen kann.
 
-**[Die ganze Geschichte lesen →](../../../docs/guides/how-we-built-it.md)**
+**[Die ganze Geschichte lesen →](../../../docs/i18n/de/guides/how-we-built-it.md)**
 
 ## 🎨 Marke
 
-Das Resolui-Zeichen ist *Re · Sol · Do*: zwei hohle Noten warten, eine volle Note ist zur Ruhe gekommen. Logos passen sich hellem und dunklem Design an. [Markenrichtlinien](../../../docs/project/brand.md)
+Das Resolui-Zeichen ist *Re · Sol · Do*: zwei hohle Noten warten, eine volle Note ist zur Ruhe gekommen. Logos passen sich hellem und dunklem Design an. [Markenrichtlinien](../../../docs/i18n/de/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
