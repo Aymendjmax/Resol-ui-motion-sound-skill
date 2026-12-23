@@ -8,6 +8,10 @@ All notable changes to this project are documented here. Format: [Keep a Changel
   package data, and five console commands (`resolui-analyze`, `resolui-draft`, `resolui-render`,
   `resolui-master`, `resolui-verify`) run the same tools as the scripts. The scripts gained a `main(argv)`
   entry so both paths share one implementation.
+- `verify.py`: the QA report now survives long mixes. The waveform, the spectrogram and the transient envelope
+  are drawn from a decimated copy with a capped number of time columns, so a 3-minute mix finishes in seconds
+  (~600 MB) instead of being OOM-killed with no report at all. The printed loudness, bands, offsets and flags
+  are unchanged.
 - Docs grouped by type (`start/`, `guides/`, `project/`), one folder per language under `docs/i18n/`; getting started translated into all languages.
 - Website rebuilt as pre-rendered static pages: faster first paint, scroll-adaptive background without blur filters, seamless before/after player, grouped docs sidebar, highlighted code.
 - `analyze_video.py`: the motion pass streams frames from `ffmpeg` instead of buffering the clip, so peak memory
