@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-Wawancara → analisis → lembar peristiwa → render → mastering → verifikasi. Detail: [Arsitektur](../../../docs/project/architecture.md)
+Wawancara → analisis → lembar peristiwa → render → mastering → verifikasi. Detail: [Arsitektur](../../../docs/i18n/id/project/architecture.md)
 
 ## 🚀 Mulai cepat
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [Panduan operasi untuk AI](../../../resolui/SKILL.md) | 🚀 [Memulai](../../../docs/i18n/id/start/getting-started.md) |
-| 🎤 [Bank pertanyaan wawancara](../../../resolui/references/interview-question-bank.md) | 🏗️ [Arsitektur](../../../docs/project/architecture.md) |
-| 🎨 [Resep identitas](../../../resolui/references/identity-recipes.md) | 📖 [Bagaimana contoh ini dibuat](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [Katalog peristiwa](../../../resolui/references/event-catalog.md) | 🖼️ [Pedoman merek](../../../docs/project/brand.md) |
+| 🎤 [Bank pertanyaan wawancara](../../../resolui/references/interview-question-bank.md) | 🏗️ [Arsitektur](../../../docs/i18n/id/project/architecture.md) |
+| 🎨 [Resep identitas](../../../resolui/references/identity-recipes.md) | 📖 [Bagaimana contoh ini dibuat](../../../docs/i18n/id/guides/how-we-built-it.md) |
+| 🧾 [Katalog peristiwa](../../../resolui/references/event-catalog.md) | 🖼️ [Pedoman merek](../../../docs/i18n/id/project/brand.md) |
 | 🎓 [Panduan teori desain suara (Arab)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ Bagaimana contoh ini dibuat (ringkasan)
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. Render, ukur, ternyata reverb lebih keras daripada suara langsung, lalu diperbaiki — kemudian menambah *lapisan kedalaman* rendah setelah satu kalimat umpan balik.
 4. Skrip sekali pakai menjadi mesin lembar peristiwa + palet + wawancara, agar video apa pun bisa mengikuti jalur yang sama.
 
-**[Baca kisah lengkapnya →](../../../docs/guides/how-we-built-it.md)**
+**[Baca kisah lengkapnya →](../../../docs/i18n/id/guides/how-we-built-it.md)**
 
 ## 🎨 Merek
 
-Lambang Resolui adalah *Re · Sol · Do*: dua not kosong yang menunggu dan satu not penuh yang sudah menetap. Logo menyesuaikan tema terang dan gelap. [Pedoman merek](../../../docs/project/brand.md)
+Lambang Resolui adalah *Re · Sol · Do*: dua not kosong yang menunggu dan satu not penuh yang sudah menetap. Logo menyesuaikan tema terang dan gelap. [Pedoman merek](../../../docs/i18n/id/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
