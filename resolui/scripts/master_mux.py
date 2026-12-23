@@ -71,4 +71,5 @@ def main(argv=None):
         print("muxed ->", a.out_video, "(video stream copied, original audio replaced)")
 
 
-main()
+if __name__ == "__main__":
+    main()
