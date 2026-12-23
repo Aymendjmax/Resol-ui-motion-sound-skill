@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-인터뷰 → 분석 → 이벤트 시트 → 렌더 → 마스터링 → 검증. 자세히: [아키텍처](../../../docs/project/architecture.md)
+인터뷰 → 분석 → 이벤트 시트 → 렌더 → 마스터링 → 검증. 자세히: [아키텍처](../../../docs/i18n/ko/project/architecture.md)
 
 ## 🚀 빠른 시작
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [AI 운영 매뉴얼](../../../resolui/SKILL.md) | 🚀 [시작하기](../../../docs/i18n/ko/start/getting-started.md) |
-| 🎤 [인터뷰 질문 은행](../../../resolui/references/interview-question-bank.md) | 🏗️ [아키텍처](../../../docs/project/architecture.md) |
-| 🎨 [아이덴티티 레시피](../../../resolui/references/identity-recipes.md) | 📖 [예제는 이렇게 만들어졌습니다](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [이벤트 카탈로그](../../../resolui/references/event-catalog.md) | 🖼️ [브랜드 가이드라인](../../../docs/project/brand.md) |
+| 🎤 [인터뷰 질문 은행](../../../resolui/references/interview-question-bank.md) | 🏗️ [아키텍처](../../../docs/i18n/ko/project/architecture.md) |
+| 🎨 [아이덴티티 레시피](../../../resolui/references/identity-recipes.md) | 📖 [예제는 이렇게 만들어졌습니다](../../../docs/i18n/ko/guides/how-we-built-it.md) |
+| 🧾 [이벤트 카탈로그](../../../resolui/references/event-catalog.md) | 🖼️ [브랜드 가이드라인](../../../docs/i18n/ko/project/brand.md) |
 | 🎓 [사운드 디자인 이론 가이드(아랍어)](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ 예제는 이렇게 만들어졌습니다 (요약)
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. 렌더링하고 측정하다가 리버브가 원음보다 큰 것을 발견해 수정했고, 한 문장의 피드백 뒤에 낮은 *깊이 레이어*를 추가했습니다.
 4. 일회성 스크립트를 이벤트 시트 엔진 + 팔레트 + 인터뷰로 발전시켜 어떤 영상이든 같은 경로를 따르게 했습니다.
 
-**[전체 이야기 읽기 →](../../../docs/guides/how-we-built-it.md)**
+**[전체 이야기 읽기 →](../../../docs/i18n/ko/guides/how-we-built-it.md)**
 
 ## 🎨 브랜드
 
-Resolui의 마크는 *Re · Sol · Do* 입니다. 기다리는 두 개의 빈 음표와 자리 잡은 하나의 채워진 음표. 로고는 라이트/다크 테마에 맞게 바뀝니다. [브랜드 가이드라인](../../../docs/project/brand.md)
+Resolui의 마크는 *Re · Sol · Do* 입니다. 기다리는 두 개의 빈 음표와 자리 잡은 하나의 채워진 음표. 로고는 라이트/다크 테마에 맞게 바뀝니다. [브랜드 가이드라인](../../../docs/i18n/ko/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
