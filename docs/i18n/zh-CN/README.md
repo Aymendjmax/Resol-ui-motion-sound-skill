@@ -51,7 +51,7 @@ flowchart LR
   F -- fix --> C
 ```
 
-访谈 → 分析 → 事件表 → 渲染 → 母带处理 → 验证。详情： [架构](../../../docs/project/architecture.md)
+访谈 → 分析 → 事件表 → 渲染 → 母带处理 → 验证。详情： [架构](../../../docs/i18n/zh-CN/project/architecture.md)
 
 ## 🚀 快速开始
 
@@ -120,9 +120,9 @@ Resol-ui-motion-sound-skill/
 | | |
 |---|---|
 | 🤖 [AI 操作手册](../../../resolui/SKILL.md) | 🚀 [快速上手](../../../docs/i18n/zh-CN/start/getting-started.md) |
-| 🎤 [访谈问题库](../../../resolui/references/interview-question-bank.md) | 🏗️ [架构](../../../docs/project/architecture.md) |
-| 🎨 [品牌声音配方](../../../resolui/references/identity-recipes.md) | 📖 [示例是如何做成的](../../../docs/guides/how-we-built-it.md) |
-| 🧾 [事件目录](../../../resolui/references/event-catalog.md) | 🖼️ [品牌指南](../../../docs/project/brand.md) |
+| 🎤 [访谈问题库](../../../resolui/references/interview-question-bank.md) | 🏗️ [架构](../../../docs/i18n/zh-CN/project/architecture.md) |
+| 🎨 [品牌声音配方](../../../resolui/references/identity-recipes.md) | 📖 [示例是如何做成的](../../../docs/i18n/zh-CN/guides/how-we-built-it.md) |
+| 🧾 [事件目录](../../../resolui/references/event-catalog.md) | 🖼️ [品牌指南](../../../docs/i18n/zh-CN/project/brand.md) |
 | 🎓 [声音设计理论指南（阿拉伯语）](../../../docs/guides/sound-design-guide-ar.md) | |
 
 ## 🛠️ 示例是如何做成的（摘要）
@@ -132,11 +132,11 @@ Resol-ui-motion-sound-skill/
 3. 渲染、测量，发现混响比直达声还响，修正；随后根据一句反馈加入低频的*深度层*。
 4. 把一次性脚本变成事件表引擎 + 调色板 + 访谈，让任何视频都能走同样的流程。
 
-**[阅读完整故事 →](../../../docs/guides/how-we-built-it.md)**
+**[阅读完整故事 →](../../../docs/i18n/zh-CN/guides/how-we-built-it.md)**
 
 ## 🎨 品牌
 
-Resolui 的标志是 *Re · Sol · Do*：两个空心音符在等待，一个实心音符已经落定。徽标会适配浅色与深色主题。 [品牌指南](../../../docs/project/brand.md)
+Resolui 的标志是 *Re · Sol · Do*：两个空心音符在等待，一个实心音符已经落定。徽标会适配浅色与深色主题。 [品牌指南](../../../docs/i18n/zh-CN/project/brand.md)
 
 ![brand sheet](../../../assets/brand/brand-sheet.png)
 
