@@ -76,16 +76,44 @@ function render(slug, src, root, l) {
 
 /* ---------- shell ---------- */
 const prefix = l => l === 'ar' ? '' : l + '/';   // Arabic is the default language at "/"
-function shell({ l, rel, route, heading, main, mermaid }) {
+const AUTHOR = { '@type': 'Person', name: 'Akio', alternateName: 'Aymendjmax', url: 'https://github.com/Aymendjmax' };
+const plain = h => h.replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+// first real paragraph of a doc, cut at a word boundary
+function summary(html) {
+  const t = [...html.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/g)].map(m => plain(m[1])).find(x => x.length > 50);
+  return !t ? '' : t.length <= 160 ? t : t.slice(0, 160).replace(/\s+\S*$/, '') + '…';
+}
+// exactly one h1 per document
+function oneH1(html, fallback) {
+  let n = 0;
+  const out = html.replace(/<(\/?)h1(?=[\s>])/g, (m, c) => { if (!c) n++; return n > 1 ? `<${c}h2` : m; });
+  return n ? out : `<h1>${esc(fallback)}</h1>${out}`;
+}
+function seo(l, route, heading, desc) {
+  const url = `${SITE}/${prefix(l)}${route}`, home = `${SITE}/${prefix(l)}`;
+  const alt = langs.map(([c]) => `<link rel="alternate" hreflang="${c}" href="${SITE}/${prefix(c)}${route}">`).join('')
+    + `<link rel="alternate" hreflang="x-default" href="${SITE}/en/${route}">`;
+  const graph = route ? [
+    { '@type': 'TechArticle', headline: heading, description: desc, url, inLanguage: l, author: AUTHOR },
+    { '@type': 'BreadcrumbList', itemListElement: [['Resolui', home], [UI[l].docs, `${home}docs/overview/`], [heading, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ] : [
+    { '@type': 'WebSite', name: 'Resolui', alternateName: 'Resolui by Akio', url: `${SITE}/` },
+    { '@type': 'SoftwareSourceCode', name: 'Resolui', description: desc, url, codeRepository: REPO, inLanguage: l, license: 'https://opensource.org/licenses/MIT', author: AUTHOR },
+  ];
+  return `${alt}<meta name="author" content="Akio"><meta property="og:site_name" content="Resolui by Akio"><script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
+}
+function shell({ l, rel, route, heading, main, mermaid, desc }) {
+  desc = desc || UI[l].sub;
   const u = UI[l], dir = l === 'ar' ? 'rtl' : 'ltr';
   const menu = langs.map(([c, n]) => `<a href="${rel}${prefix(c)}${route}" data-lang="${c}" lang="${c}"${c === l ? ' class="on"' : ''}>${n}</a>`).join('');
   const home = `${rel}${prefix(l)}`;
   const redirect = l === 'ar' && !route && rel === '' ? `var h=location.hash;if(h.indexOf('#docs-')==0)location.replace('docs/'+h.slice(6)+'/');else{var s=localStorage.getItem('l');if(s&&s!='ar'&&${JSON.stringify(langs.map(x => x[0]))}.indexOf(s)>-1)location.replace(s+'/'+h)}` : '';
   return `<!doctype html><html lang="${l}" dir="${dir}" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>${esc(heading)} | Resolui</title><meta name="description" content="${esc(u.sub)}">
+<title>${esc(heading)} | Resolui by Akio</title><meta name="description" content="${esc(desc)}">
+${seo(l, route, heading, desc)}
 <link rel="canonical" href="${SITE}/${prefix(l)}${route}">
-<meta property="og:type" content="website"><meta property="og:url" content="${SITE}/${prefix(l)}${route}"><meta property="og:title" content="Resolui | ${esc(u.title)}"><meta property="og:description" content="${esc(u.sub)}"><meta property="og:image" content="${COVER}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="${SITE}/${prefix(l)}${route}"><meta property="og:title" content="Resolui | ${esc(u.title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:image" content="${COVER}"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta name="twitter:card" content="summary_large_image">
 <script>try{var t=localStorage.getItem('t');if(t)document.documentElement.dataset.theme=t;${redirect}}catch(e){}</script>
 <link rel="icon" href="${rel}assets/icon.svg"><link rel="preload" href="${rel}assets/fonts/${l === 'ar' ? 'ibm-plex-sans-arabic-arabic' : 'sora-latin'}-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${rel}assets/app.css"><script src="${rel}assets/app.js" defer></script></head>
 <body>
@@ -96,7 +124,7 @@ function shell({ l, rel, route, heading, main, mermaid }) {
 <details class="langs"><summary class="tool" aria-label="Language">${ic('languages')}<span>${l.slice(0, 2).toUpperCase()}</span></summary><div class="menu">${menu}</div></details>
 <button class="tool" id="theme" type="button" aria-label="Theme"><span class="sun">${ic('sun')}</span><span class="moon">${ic('moon')}</span></button></header>
 <main data-copied="${esc(u.copied)}">${main}</main>
-<footer>Resolui, MIT License</footer>
+<footer>Resolui by <a href="https://github.com/Aymendjmax" rel="author">Akio</a>, MIT License</footer>
 ${mermaid ? `<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" defer></script>` : ''}
 </body></html>`;
 }
@@ -134,8 +162,8 @@ for (const [l] of langs) {
     const nav = GROUPS.map(([g, items]) => `<div class="group"><h4>${u[g]}</h4>${items.map(([s]) => `<a href="${r}${prefix(l)}docs/${s}/"${s === slug ? ' aria-current="page"' : ''}>${title(s, l)}</a>`).join('')}</div>`).join('');
     const notice = content !== l && slug !== 'guide' ? `<p class="notice">${u.pending}</p>` : '';
     const main = `<div class="docs"><details class="side glass" open><summary>${ic('list')}${title(slug, l)}</summary><nav>${nav}</nav></details>
-<article class="glass"><button class="copymd" type="button">${ic('copy')}<span>${u.copymd}</span></button>${notice}<div class="md" lang="${content}" dir="${content === 'ar' ? 'rtl' : 'ltr'}">${doc.html}</div><textarea class="raw" hidden>${esc(doc.raw)}</textarea></article></div>`;
-    write(`${prefix(l)}docs/${slug}/index.html`, shell({ l, rel: r, route: `docs/${slug}/`, heading: title(slug, l), main, mermaid: doc.mermaid }));
+<article class="glass"><button class="copymd" type="button">${ic('copy')}<span>${u.copymd}</span></button>${notice}<div class="md" lang="${content}" dir="${content === 'ar' ? 'rtl' : 'ltr'}">${oneH1(doc.html, title(slug, l))}</div><textarea class="raw" hidden>${esc(doc.raw)}</textarea></article></div>`;
+    write(`${prefix(l)}docs/${slug}/index.html`, shell({ l, rel: r, route: `docs/${slug}/`, heading: title(slug, l), main, mermaid: doc.mermaid, desc: summary(doc.html) }));
   }
 }
 const FONTS = [['sora', 'latin'], ['sora', 'latin-ext'], ['ibm-plex-sans-arabic', 'arabic']];
@@ -155,7 +183,7 @@ for (const k of ['dark', 'light']) copy(path.join(ROOT, `assets/brand/resolui-lo
 /* ---------- Cloudflare Pages ---------- */
 // Without a 404.html, Pages serves the home page for every unknown URL.
 const nf = `<section class="hero"><h1>404</h1><div class="row"><a class="btn pri" href="/">Resolui</a></div></section>`;
-write('404.html', shell({ l: 'ar', rel: '/', route: '', heading: '404', main: nf }).replace(/<link rel="canonical"[^>]*>/, '<meta name="robots" content="noindex">'));
+write('404.html', shell({ l: 'ar', rel: '/', route: '', heading: '404', main: nf }).replace(/<link rel="(canonical|alternate)"[^>]*>|<script type="application\/ld\+json">.*?<\/script>/g, '').replace('<head>', '<head><meta name="robots" content="noindex">'));
 write('_headers', `/*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
